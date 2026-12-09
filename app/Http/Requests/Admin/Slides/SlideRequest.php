@@ -44,7 +44,7 @@ class SlideRequest extends FormRequest
             'active' => ['boolean'],
             'starts_at' => ['nullable', 'date'],
             'ends_at' => ['nullable', 'date', 'after_or_equal:starts_at'],
-            'image' => [$slide?->image_path ? 'nullable' : 'required', ...$image, 'dimensions:min_width=1200'],
+            'image' => [$slide ? 'nullable' : 'required', ...$image, 'dimensions:min_width=1200'],
             'image_mobile' => ['nullable', ...$image],
             'remove_image_mobile' => ['boolean'],
         ];

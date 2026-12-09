@@ -70,6 +70,7 @@ it('valida imagem obrigatória, tamanho mínimo, link e período', function () {
 it('aceita link externo e edita sem trocar a imagem', function () {
     $admin = User::factory()->create();
     $slide = Slide::factory()->create(['image_path' => 'slides/existente']);
+    $semImagem = Slide::factory()->create();
 
     $this->actingAs($admin)->put("/admin/slides/{$slide->id}", [
         'title' => 'Título novo',
@@ -83,6 +84,11 @@ it('aceita link externo e edita sem trocar a imagem', function () {
         ->and($slide->image_path)->toBe('slides/existente')
         ->and($slide->active)->toBeFalse()
         ->and($slide->status())->toBe('inactive');
+
+    // Slides iniciais (sem imagem) também podem ser editados sem enviar foto.
+    $this->actingAs($admin)->put("/admin/slides/{$semImagem->id}", ['title' => 'Sem foto ainda', 'active' => 1])
+        ->assertSessionHasNoErrors();
+    expect($semImagem->fresh()->title)->toBe('Sem foto ainda');
 });
 
 it('reordena e exclui com as imagens', function () {
