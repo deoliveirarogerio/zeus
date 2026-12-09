@@ -1,31 +1,41 @@
 <script setup lang="ts">
+import AboutSection from '@/components/site/AboutSection.vue';
+import CtaBar from '@/components/site/CtaBar.vue';
+import DarkBanner from '@/components/site/DarkBanner.vue';
+import FeatureCards from '@/components/site/FeatureCards.vue';
+import HeroSlider, { type Slide } from '@/components/site/HeroSlider.vue';
+import type { ProductCardData } from '@/components/site/ProductCard.vue';
+import ProductGrid from '@/components/site/ProductGrid.vue';
 import SiteLayout from '@/layouts/SiteLayout.vue';
 import { Head } from '@inertiajs/vue3';
+
+defineProps<{
+    slides: Slide[];
+    features: { eyebrow: string; title: string; items: { icon: string; title: string; text: string }[] };
+    about: { title: string; summary: string[]; years: number; counter: { value: string; label: string }; image: string };
+    products: ProductCardData[];
+    darkBanner: { eyebrow?: string; title: string; text: string; button_label?: string; button_url?: string; image: string; thumbs?: string[] };
+}>();
 </script>
 
 <template>
-    <Head title="Comandos eletrônicos para elevadores" />
+    <Head title="Comandos, indicadores e conserto de placas para elevadores">
+        <meta
+            name="description"
+            content="Comando eletrônico Zeus VVVF, indicadores de posição e conserto de placas eletrônicas para elevadores. Desde 1995. Solicite seu orçamento."
+        />
+    </Head>
 
     <SiteLayout>
         <template #hero>
-            <!-- Provisório: o HeroSlider (Etapa 3) substitui este bloco. -->
-            <section class="relative h-[460px] w-full overflow-hidden bg-night sm:h-[540px] lg:h-[620px]" aria-label="Destaques">
-                <div class="absolute inset-0 bg-gradient-to-r from-night via-brand-dark/80 to-night" />
-                <div class="site-container relative flex h-full items-center pt-10">
-                    <div class="max-w-xl text-white">
-                        <p class="text-sm font-bold tracking-widest text-sky-300">ZEUS VVVF</p>
-                        <h1 class="mt-3 text-4xl font-black leading-tight sm:text-5xl">Comando eletrônico avançado para elevadores</h1>
-                        <p class="mt-4 text-lg font-light text-white/85">
-                            Controle de velocidade para novas instalações e modernização, com suporte técnico dedicado.
-                        </p>
-                    </div>
-                </div>
-            </section>
+            <h1 class="sr-only">Zeus Comandos: comandos eletrônicos, indicadores e conserto de placas para elevadores</h1>
+            <HeroSlider :slides="slides" />
         </template>
 
-        <section class="site-container py-24 text-center">
-            <p class="eyebrow">Em construção</p>
-            <h2 class="title mt-1">As seções da home chegam nas próximas etapas</h2>
-        </section>
+        <FeatureCards v-bind="features" />
+        <AboutSection v-bind="about" />
+        <CtaBar />
+        <ProductGrid :products="products" eyebrow="Linha Zeus" title="Nossos produtos" />
+        <DarkBanner v-bind="darkBanner" />
     </SiteLayout>
 </template>

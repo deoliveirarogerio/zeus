@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import SiteLogo from '@/components/site/SiteLogo.vue';
 import SocialIcon from '@/components/site/SocialIcon.vue';
-import { useSite } from '@/composables/useSite';
+import { socialLabels, useSite } from '@/composables/useSite';
 import { telHref } from '@/lib/format';
 import { Link } from '@inertiajs/vue3';
 import { Mail, Menu, MessageCircle, Phone, X } from 'lucide-vue-next';
@@ -19,7 +19,7 @@ const { site, whatsappDisplay, whatsappLink, socials } = useSite();
                 <SiteLogo />
             </Link>
 
-            <ul class="hidden flex-1 items-center justify-center gap-8 text-xs lg:flex">
+            <ul class="hidden flex-1 items-center justify-center gap-8 text-sm lg:flex">
                 <li v-if="site.contact.email" class="flex items-center gap-3">
                     <span class="grid size-9 place-items-center bg-brand text-white"
                         ><Mail class="size-5" :stroke-width="1.5" aria-hidden="true"
@@ -58,8 +58,8 @@ const { site, whatsappDisplay, whatsappLink, socials } = useSite();
                     :href="social.url"
                     target="_blank"
                     rel="noopener noreferrer"
-                    :aria-label="social.network"
-                    class="grid size-9 place-items-center rounded-full capitalize hover:bg-brand-soft"
+                    :aria-label="socialLabels[social.network]"
+                    class="grid size-9 place-items-center rounded-full hover:bg-brand-soft"
                 >
                     <SocialIcon :network="social.network" class="size-5" />
                 </a>

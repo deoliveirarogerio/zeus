@@ -16,7 +16,7 @@ defineProps<{
 <template>
     <div class="bg-night bg-gradient-to-r from-night to-brand-dark/80 pb-12 pt-16 text-white lg:pb-14 lg:pt-20">
         <div class="site-container">
-            <nav v-if="breadcrumbs?.length" aria-label="Você está em" class="mb-3 text-xs text-white/75">
+            <nav v-if="breadcrumbs?.length" aria-label="Você está em" class="mb-3 text-sm text-white/75">
                 <ol class="flex flex-wrap items-center gap-1">
                     <li><Link href="/" class="hover:text-white">Home</Link></li>
                     <li v-for="(crumb, index) in breadcrumbs" :key="index" class="flex items-center gap-1">

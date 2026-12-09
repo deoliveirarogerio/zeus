@@ -14,6 +14,8 @@ export default defineConfig({
         }),
         vue({
             template: {
+                // Remove comentários HTML também no build do SSR; senão a hidratação desalinha os nós.
+                compilerOptions: { comments: false },
                 transformAssetUrls: {
                     base: null,
                     includeAbsolute: false,

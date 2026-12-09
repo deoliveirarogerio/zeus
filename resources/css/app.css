@@ -115,7 +115,7 @@
         @apply inline-flex items-center justify-center gap-2 bg-brand px-7 py-3 text-sm font-bold text-white transition hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
     }
     .eyebrow {
-        @apply text-xs font-bold text-brand;
+        @apply text-sm font-bold text-brand;
     }
     .title {
         @apply text-3xl font-black tracking-tight text-ink sm:text-4xl;

@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Enums\AdminModule;
 use App\Services\SettingService;
+use App\Services\SiteContentService;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 use Tighten\Ziggy\Ziggy;
@@ -47,8 +48,8 @@ class HandleInertiaRequests extends Middleware
             ],
             // Dados de contato, endereço e redes (editáveis em /admin/configuracoes).
             'site' => fn () => app(SettingService::class)->all(),
-            // Categorias do submenu Produtos (preenchidas a partir da Etapa 4).
-            'navCategories' => fn () => [],
+            // Categorias do submenu Produtos e do rodapé.
+            'navCategories' => fn () => app(SiteContentService::class)->navCategories(),
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),

@@ -400,3 +400,18 @@ Decisões tomadas durante a implementação. Atualize esta seção quando algo m
 - **Submenu Produtos:** prop global `navCategories`, vazia até a Etapa 4.
 - **Contraste:** o layout segue as cores da referência (`bg-brand` com texto branco pequeno na TopBar e nos botões `.btn`), o que **não atinge WCAG AA**. Para corrigir basta trocar `bg-brand` por `bg-brand-dark` em `.btn` (`resources/css/app.css`) e em `TopBar.vue`. **Aguardando decisão do cliente.**
 - **Conferência visual:** capturas com Chrome headless em 360/768/1280 px (360 px via iframe, porque o headless não renderiza abaixo de ~500 px).
+
+### Conteúdo migrado do site atual
+- **Fonte:** `zeuscomandos.com.br` redireciona para `shadowsistemas.com.br`; textos, produtos e contatos vieram de lá (empresa desde 1995, 17 mil+ equipamentos consertados, missão/visão/valores, 6 serviços, 8 produtos em 2 categorias, relatório de defeitos para assistência técnica). Os textos foram reorganizados para a web, mantendo as informações; **revisar com o cliente**.
+- **Onde está:** `App\Services\SiteContentService`, fonte única e **provisória**. Nas Etapas 3 (slides), 4 (categorias, produtos, downloads), 6 e 8 (home, páginas) esses dados viram os seeders das tabelas e os controllers passam a ler do banco; as páginas Vue não mudam.
+- **Páginas públicas já no ar:** `/`, `/a-empresa`, `/servicos`, `/servicos/{slug}`, `/produtos` (busca `?q=`), `/produtos/{categoria}`, `/produtos/{categoria}/{produto}`, `/downloads`, `/contato` (só dados de contato; o formulário entra na Etapa 8).
+- **HeroSlider** já implementado conforme a seção 6 (dados provisórios); a Etapa 3 adiciona o cadastro de slides no painel.
+- **Imagens:** marcadores de `placehold.co` (hero e banner sem legenda). Trocar pelas fotos do cliente.
+- **Contatos atualizados:** e-mail `placas.elevadores@gmail.com`; Facebook, YouTube e X (Twitter). A rede "X" foi adicionada às configurações.
+- **Pendências de conteúdo (seção 19):** arquivo PDF do relatório de defeitos (Downloads mostra "Em breve"), produtos da categoria Acessórios (vazia no site atual, por isso omitida), CNPJ, razão social, horário, LinkedIn, fotos.
+- **Mini-loja de orçamento (Etapa 5):** ainda não implementada. A página de produto tem "Solicitar orçamento" (provisoriamente para `/contato`) e "Pedir no WhatsApp"; "Adicionar ao orçamento", lista com `QuoteBadge` e `/orcamento` chegam na Etapa 5, que depende das tabelas de produtos da Etapa 4.
+
+### Regras de front-end
+- **Tamanhos de fonte em `rem`, base 16px:** texto corrido `text-base` (1rem); rótulos, menus e metadados no mínimo `text-sm` (0,875rem); títulos maiores conforme a referência. Não usar tamanhos fixos em px (`text-[13px]`). Exceção única: rótulos sob ícones da barra lateral de contato (`text-xs`).
+- **Sem comentários HTML (`<!-- -->`) nos templates Vue:** com SSR eles desalinham a hidratação (um botão recebeu os atributos do vizinho). Use comentários no `<script>`. O `vite.config.ts` também remove comentários na compilação (`compilerOptions.comments: false`).
+- **Setas do HeroSlider** só a partir de `md`; no celular a navegação é pelos indicadores (área de toque ampliada).

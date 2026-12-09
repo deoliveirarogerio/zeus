@@ -46,6 +46,7 @@ class SettingService
                 'instagram' => null,
                 'linkedin' => null,
                 'youtube' => null,
+                'x' => null,
             ],
         ];
     }

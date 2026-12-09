@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { siteNav } from '@/components/site/siteNav';
 import SocialIcon from '@/components/site/SocialIcon.vue';
-import { useSite } from '@/composables/useSite';
+import { socialLabels, useSite } from '@/composables/useSite';
 import { telHref } from '@/lib/format';
 import type { SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/vue3';
@@ -14,12 +14,12 @@ const backToTop = () => window.scrollTo({ top: 0, behavior: window.matchMedia('(
 </script>
 
 <template>
-    <footer class="bg-night text-sm text-white/75">
+    <footer class="bg-night text-base text-white/75">
         <div class="site-container grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
             <div>
                 <p class="text-2xl font-black text-white">ZEUS <span class="text-brand">COMANDOS</span></p>
-                <p class="mt-1 text-xs uppercase tracking-widest">{{ site.company.name }}</p>
-                <p v-if="site.company.tagline" class="mt-5 text-xs">{{ site.company.tagline }}</p>
+                <p class="mt-1 text-sm uppercase tracking-widest">{{ site.company.name }}</p>
+                <p v-if="site.company.tagline" class="mt-5 text-sm">{{ site.company.tagline }}</p>
                 <div v-if="socials.length" class="mt-5 flex gap-2">
                     <a
                         v-for="social in socials"
@@ -27,7 +27,7 @@ const backToTop = () => window.scrollTo({ top: 0, behavior: window.matchMedia('(
                         :href="social.url"
                         target="_blank"
                         rel="noopener noreferrer"
-                        :aria-label="social.network"
+                        :aria-label="socialLabels[social.network]"
                         class="grid size-8 place-items-center bg-brand text-white hover:bg-brand-dark"
                     >
                         <SocialIcon :network="social.network" class="size-4" />
@@ -37,7 +37,7 @@ const backToTop = () => window.scrollTo({ top: 0, behavior: window.matchMedia('(
 
             <nav aria-label="Navegação rápida">
                 <h2 class="font-bold text-white">Navegação rápida</h2>
-                <ul class="mt-4 grid gap-2 text-xs">
+                <ul class="mt-4 grid gap-2 text-sm">
                     <li v-for="item in siteNav" :key="item.href">
                         <Link :href="item.href" class="hover:text-white">• {{ item.label }}</Link>
                     </li>
@@ -46,7 +46,7 @@ const backToTop = () => window.scrollTo({ top: 0, behavior: window.matchMedia('(
 
             <nav aria-label="Categorias">
                 <h2 class="font-bold text-white">Categorias</h2>
-                <ul class="mt-4 grid gap-2 text-xs">
+                <ul class="mt-4 grid gap-2 text-sm">
                     <li v-for="category in page.props.navCategories" :key="category.href">
                         <Link :href="category.href" class="hover:text-white">• {{ category.name }}</Link>
                     </li>
@@ -57,7 +57,7 @@ const backToTop = () => window.scrollTo({ top: 0, behavior: window.matchMedia('(
 
             <div>
                 <h2 class="font-bold text-white">Fale conosco</h2>
-                <ul class="mt-4 grid gap-3 text-xs">
+                <ul class="mt-4 grid gap-3 text-sm">
                     <li v-if="site.contact.phones.length" class="flex gap-2">
                         <Phone class="size-4 shrink-0 text-brand" :stroke-width="1.5" aria-hidden="true" />
                         <span>
@@ -86,7 +86,7 @@ const backToTop = () => window.scrollTo({ top: 0, behavior: window.matchMedia('(
         </div>
 
         <div class="border-t border-white/10 py-4">
-            <div class="site-container flex items-center justify-between gap-4 text-xs">
+            <div class="site-container flex items-center justify-between gap-4 text-sm">
                 <p>
                     © {{ new Date().getFullYear() }} {{ site.company.name }}. Todos os direitos reservados.
                     <template v-if="site.company.document"> CNPJ {{ site.company.document }}.</template>

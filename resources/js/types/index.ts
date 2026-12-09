@@ -59,7 +59,7 @@ export interface SiteSettings {
     company: { name: string; brand: string; tagline: string | null; document: string | null };
     contact: { email: string | null; phones: string[]; whatsapp: string | null };
     address: { street: string | null; district: string | null; city: string | null; state: string | null; zip: string | null };
-    social: { facebook: string | null; instagram: string | null; linkedin: string | null; youtube: string | null };
+    social: { facebook: string | null; instagram: string | null; linkedin: string | null; youtube: string | null; x: string | null };
 }
 
 export interface NavCategory {

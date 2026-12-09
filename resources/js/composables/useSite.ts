@@ -3,6 +3,15 @@ import type { SharedData } from '@/types';
 import { usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 
+/** Nome legível de cada rede social (rótulos acessíveis). */
+export const socialLabels = {
+    facebook: 'Facebook',
+    instagram: 'Instagram',
+    linkedin: 'LinkedIn',
+    youtube: 'YouTube',
+    x: 'X (Twitter)',
+} as const;
+
 /** Dados do site (configurações do painel) e atalhos derivados. */
 export function useSite() {
     const page = usePage<SharedData>();
@@ -18,7 +27,7 @@ export function useSite() {
     });
 
     const socials = computed(() =>
-        (['facebook', 'instagram', 'linkedin', 'youtube'] as const)
+        (['facebook', 'instagram', 'linkedin', 'youtube', 'x'] as const)
             .map((network) => ({ network, url: site.value.social[network] }))
             .filter((s): s is { network: (typeof s)['network']; url: string } => Boolean(s.url)),
     );

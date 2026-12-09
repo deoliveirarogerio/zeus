@@ -52,6 +52,7 @@ class UpdateSettingsRequest extends FormRequest
             'social.instagram' => ['nullable', 'url:https', 'max:255'],
             'social.linkedin' => ['nullable', 'url:https', 'max:255'],
             'social.youtube' => ['nullable', 'url:https', 'max:255'],
+            'social.x' => ['nullable', 'url:https', 'max:255'],
         ];
     }
 
@@ -78,6 +79,7 @@ class UpdateSettingsRequest extends FormRequest
             'social.instagram' => 'Instagram',
             'social.linkedin' => 'LinkedIn',
             'social.youtube' => 'YouTube',
+            'social.x' => 'X (Twitter)',
         ];
     }
 

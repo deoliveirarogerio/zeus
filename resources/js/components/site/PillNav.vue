@@ -11,6 +11,8 @@ import { ChevronDown, Search } from 'lucide-vue-next';
 defineProps<{ mobileOpen: boolean }>();
 
 const page = usePage<SharedData>();
+
+// Submenu de categorias (aparece no hover e no foco do teclado).
 </script>
 
 <template>
@@ -19,7 +21,7 @@ const page = usePage<SharedData>();
             class="mx-auto hidden max-w-7xl items-center justify-between rounded-full bg-white px-10 py-3 shadow-pill lg:flex"
             aria-label="Principal"
         >
-            <ul class="flex items-center gap-9 text-[13px] font-bold">
+            <ul class="flex items-center gap-8 text-[0.9375rem] font-bold">
                 <li v-for="item in siteNav" :key="item.href" class="group relative">
                     <Link
                         :href="item.href"
@@ -30,7 +32,6 @@ const page = usePage<SharedData>();
                         <ChevronDown v-if="item.hasCategories" class="size-4" :stroke-width="1.5" aria-hidden="true" />
                     </Link>
 
-                    <!-- Submenu de categorias (aparece no hover e no foco do teclado). -->
                     <ul
                         v-if="item.hasCategories && page.props.navCategories.length"
                         class="invisible absolute left-0 top-full z-30 min-w-56 pt-4 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100"
@@ -53,7 +54,7 @@ const page = usePage<SharedData>();
     </div>
 
     <nav v-show="mobileOpen" id="menu-movel" class="absolute inset-x-0 top-0 z-30 bg-white px-4 py-3 shadow-pill lg:hidden" aria-label="Menu móvel">
-        <ul class="grid gap-1 text-sm font-bold">
+        <ul class="grid gap-1 text-base font-bold">
             <li v-for="item in siteNav" :key="item.href">
                 <Link
                     :href="item.href"

@@ -7,8 +7,8 @@ use App\Services\SettingService;
 use Illuminate\Database\Seeder;
 
 /**
- * Dados iniciais de contato (referência aprovada). Não sobrescreve o que já foi editado no painel.
- * Pendências com o cliente (seção 19): e-mail oficial, links das redes sociais e CNPJ.
+ * Dados iniciais de contato (site atual da empresa, shadowsistemas.com.br). Não sobrescreve o que já foi editado no painel.
+ * Pendências com o cliente (seção 19): CNPJ, razão social, horário de atendimento e LinkedIn.
  */
 class SettingSeeder extends Seeder
 {
@@ -26,7 +26,7 @@ class SettingSeeder extends Seeder
                 'document' => null,
             ],
             'contact' => [
-                'email' => 'contato@shadowsistemas.com.br',
+                'email' => 'placas.elevadores@gmail.com',
                 'phones' => ['(11) 2143-8136', '(11) 2143-3257'],
                 'whatsapp' => '5511994755415',
             ],
@@ -38,10 +38,11 @@ class SettingSeeder extends Seeder
                 'zip' => '03920-040',
             ],
             'social' => [
-                'facebook' => null,
+                'facebook' => 'https://www.facebook.com/Shadowsistemas',
                 'instagram' => null,
                 'linkedin' => null,
-                'youtube' => null,
+                'youtube' => 'https://www.youtube.com/channel/UC3RgxDXiaPyu0XknMJVkPjg',
+                'x' => 'https://twitter.com/shadowsistemas',
             ],
         ]);
     }

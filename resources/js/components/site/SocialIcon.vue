@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { Facebook, Instagram, Linkedin, Youtube } from 'lucide-vue-next';
+import { Facebook, Instagram, Linkedin, Twitter, Youtube } from 'lucide-vue-next';
 
-defineProps<{ network: 'facebook' | 'instagram' | 'linkedin' | 'youtube'; class?: string }>();
+export type SocialNetwork = 'facebook' | 'instagram' | 'linkedin' | 'youtube' | 'x';
 
-const icons = { facebook: Facebook, instagram: Instagram, linkedin: Linkedin, youtube: Youtube };
+defineProps<{ network: SocialNetwork; class?: string }>();
+
+const icons = { facebook: Facebook, instagram: Instagram, linkedin: Linkedin, youtube: Youtube, x: Twitter };
 </script>
 
 <template>

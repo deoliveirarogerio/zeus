@@ -22,6 +22,7 @@ const socialNetworks = [
     { key: 'instagram', label: 'Instagram' },
     { key: 'linkedin', label: 'LinkedIn' },
     { key: 'youtube', label: 'YouTube' },
+    { key: 'x', label: 'X (Twitter)' },
 ] as const;
 </script>
 
