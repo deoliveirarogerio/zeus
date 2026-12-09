@@ -55,9 +55,23 @@ export interface Paginated<T> {
     total: number;
 }
 
+export interface SiteSettings {
+    company: { name: string; brand: string; tagline: string | null; document: string | null };
+    contact: { email: string | null; phones: string[]; whatsapp: string | null };
+    address: { street: string | null; district: string | null; city: string | null; state: string | null; zip: string | null };
+    social: { facebook: string | null; instagram: string | null; linkedin: string | null; youtube: string | null };
+}
+
+export interface NavCategory {
+    name: string;
+    href: string;
+}
+
 export interface SharedData {
     name: string;
     auth: Auth;
+    site: SiteSettings;
+    navCategories: NavCategory[];
     flash: Flash;
     ziggy: {
         location: string;

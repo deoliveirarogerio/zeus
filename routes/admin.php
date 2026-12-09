@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Admin\Auth\NewPasswordController;
 use App\Http\Controllers\Admin\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -44,4 +45,7 @@ Route::middleware(['auth', 'verified', 'active'])->name('admin.')->group(functio
         ->except('show')
         ->parameters(['usuarios' => 'user'])
         ->names('users');
+
+    Route::get('configuracoes', [SettingController::class, 'edit'])->name('settings.edit');
+    Route::put('configuracoes', [SettingController::class, 'update'])->name('settings.update');
 });

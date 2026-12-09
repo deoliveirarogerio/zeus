@@ -1,0 +1,23 @@
+/** Mantém só os dígitos. */
+export const digits = (value: string | null | undefined): string => (value ?? '').replace(/\D/g, '');
+
+/** Link `tel:` a partir de um telefone brasileiro exibido, ex.: "(11) 2143-8136" -> "tel:+551121438136". */
+export const telHref = (phone: string): string => {
+    const d = digits(phone);
+    return `tel:+${d.startsWith('55') ? d : `55${d}`}`;
+};
+
+/** Formata um WhatsApp em dígitos (com DDI 55) para exibição: "5511994755415" -> "(11) 99475-5415". */
+export const formatWhatsapp = (value: string | null | undefined): string => {
+    const d = digits(value).replace(/^55/, '');
+    if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+    if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+    return d;
+};
+
+/** Link do WhatsApp com mensagem opcional. */
+export const whatsappHref = (number: string | null | undefined, message?: string): string | null => {
+    const d = digits(number);
+    if (!d) return null;
+    return `https://wa.me/${d}${message ? `?text=${encodeURIComponent(message)}` : ''}`;
+};

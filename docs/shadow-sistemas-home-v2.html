@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeus Comandos | Shadow Sistemas — Comandos, placas e peças para elevadores</title>
+<meta name="description" content="Comando eletrônico Zeus VVVF, conserto de placas e assistência técnica para elevadores. Solicite seu orçamento.">
+<!--
+  HOME V2 — referência visual aprovada pelo cliente (layout: topo azul, menu em pílula sobre o hero, hero 100% com zoom suave,
+  faixa azul com cards sobrepostos, sobre com selo de anos, produtos em grade, banner escuro, blog e rodapé escuro).
+  Imagens, logotipos e textos do site de referência NÃO são usados: tudo aqui é conteúdo próprio/placeholder.
+  Trocar o CDN do Tailwind por Vite no Laravel (ver instruções .MD). Fotos: salvar em /slides, /img e ajustar os caminhos.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { sans: ['Lato','system-ui','sans-serif'] },
+  colors: { brand: { DEFAULT:'#0889DC', dark:'#0670B4', soft:'#E6F3FC' }, ink: '#222427', night: '#2A2C2F', mute: '#6B7280' },
+  boxShadow: { card: '0 8px 30px rgba(15,40,70,.10)', pill: '0 6px 24px rgba(0,0,0,.18)' }
+}}}
+</script>
+<style type="text/tailwindcss">
+  @layer components {
+    .btn { @apply inline-flex items-center justify-center bg-brand px-7 py-3 text-sm font-bold text-white transition hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand; }
+    .eyebrow { @apply text-xs font-bold uppercase tracking-wide text-brand; }
+    .title { @apply text-3xl font-black tracking-tight text-ink sm:text-4xl; }
+    .ico { @apply material-symbols-outlined; font-variation-settings: 'wght' 300; }
+  }
+  /* Slideshow: ocupa 100% da largura; zoom suave (Ken Burns) no slide ativo */
+  .slide { opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 1s; }
+  .slide.is-active { opacity: 1; visibility: visible; z-index: 1; }
+  .slide .bg { transform: scale(1); }
+  .slide.is-active .bg { animation: kenburns 8s ease-out forwards; }
+  .slide.is-leaving { opacity: 0; visibility: visible; }
+  .slide.is-leaving .bg { transform: scale(1.08); }
+  @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
+  @media (prefers-reduced-motion: reduce) { .slide .bg, .slide.is-active .bg { animation: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body class="bg-white font-sans text-ink antialiased">
+
+<!-- TOP BAR -->
+<div class="bg-brand text-xs font-medium text-white">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5">
+    <span>Shadow Sistemas — Zeus Comandos</span>
+    <span class="flex items-center gap-1"><span class="ico text-base">language</span> Português <span class="ico text-base">expand_more</span></span>
+  </div>
+</div>
+
+<!-- HEADER: logo + contatos + redes -->
+<header class="relative z-30 bg-white">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-4 py-4">
+    <a href="/" class="leading-none" aria-label="Zeus Comandos — página inicial">
+      <span class="block text-3xl font-black tracking-tight text-brand">ZEUS<span class="text-night"> COMANDOS</span></span>
+      <span class="text-[11px] font-bold tracking-widest text-mute">SHADOW SISTEMAS</span>
+    </a>
+    <ul class="hidden flex-1 items-center justify-center gap-8 text-xs lg:flex">
+      <li class="flex items-center gap-3"><span class="ico grid h-9 w-9 place-items-center bg-brand text-lg text-white">mail</span><span><span class="block text-brand">E-mail</span><a class="font-bold" href="mailto:contato@shadowsistemas.com.br">contato@shadowsistemas.com.br</a></span></li>
+      <li class="flex items-center gap-3"><span class="ico grid h-9 w-9 place-items-center bg-brand text-lg text-white">call</span><span><span class="block text-brand">Telefone</span><a class="font-bold" href="tel:+551121438136">(11) 2143-8136</a></span></li>
+      <li class="flex items-center gap-3"><span class="ico grid h-9 w-9 place-items-center bg-brand text-lg text-white">chat</span><span><span class="block text-brand">WhatsApp</span><a class="font-bold" href="https://wa.me/5511994755415">(11) 99475-5415</a></span></li>
+    </ul>
+    <div class="flex items-center gap-3 text-brand">
+      <a href="#" aria-label="Facebook" class="grid h-9 w-9 place-items-center rounded-full font-black hover:bg-brand-soft">f</a>
+      <a href="#" aria-label="LinkedIn" class="grid h-9 w-9 place-items-center rounded-full text-sm font-black hover:bg-brand-soft">in</a>
+      <a href="#" aria-label="YouTube" class="grid h-9 w-9 place-items-center rounded-full hover:bg-brand-soft"><span class="ico">play_circle</span></a>
+      <button id="menuBtn" class="grid h-10 w-10 place-items-center lg:hidden" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav"><span class="ico text-3xl text-ink">menu</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO SLIDESHOW (100% da largura) com menu em pílula sobreposto -->
+<section class="relative" aria-roledescription="carrossel" aria-label="Destaques">
+  <!-- Menu em pílula -->
+  <div class="absolute inset-x-0 top-0 z-20 -translate-y-1/2 px-4">
+    <nav class="mx-auto hidden max-w-7xl items-center justify-between rounded-full bg-white px-10 py-3 shadow-pill lg:flex" aria-label="Principal">
+      <ul class="flex items-center gap-9 text-[13px] font-bold">
+        <li><a href="/" class="text-brand">Home</a></li>
+        <li><a href="/a-empresa" class="hover:text-brand">A Empresa</a></li>
+        <li><a href="/produtos" class="inline-flex items-center hover:text-brand">Produtos <span class="ico text-base">expand_more</span></a></li>
+        <li><a href="/servicos" class="hover:text-brand">Serviços</a></li>
+        <li><a href="/blog" class="hover:text-brand">Conhecimento</a></li>
+        <li><a href="/downloads" class="hover:text-brand">Downloads</a></li>
+        <li><a href="/contato" class="hover:text-brand">Contato</a></li>
+      </ul>
+      <a href="/busca" aria-label="Buscar" class="text-brand"><span class="ico">search</span></a>
+    </nav>
+  </div>
+  <nav id="mobileNav" class="absolute inset-x-0 top-0 z-30 hidden bg-white px-4 py-3 shadow-pill lg:hidden" aria-label="Menu móvel">
+    <ul class="grid gap-1 text-sm font-bold"><li><a class="block px-3 py-3" href="/a-empresa">A Empresa</a></li><li><a class="block px-3 py-3" href="/produtos">Produtos</a></li><li><a class="block px-3 py-3" href="/servicos">Serviços</a></li><li><a class="block px-3 py-3" href="/blog">Conhecimento</a></li><li><a class="block px-3 py-3" href="/downloads">Downloads</a></li><li><a class="block px-3 py-3" href="/contato">Contato</a></li></ul>
+  </nav>
+
+  <div id="hero" class="relative h-[460px] w-full overflow-hidden bg-night sm:h-[540px] lg:h-[620px]">
+    <!-- [BLADE/VUE] v-for="slide in slides" — imagens 1920x720 WebP, gerenciadas no painel -->
+    <div class="slide is-active absolute inset-0">
+      <div class="bg absolute inset-0 bg-cover bg-center" style="background-image:url('slides/slide-1.webp'),linear-gradient(120deg,#0b2a3f 0%,#0a5f93 60%,#0b2a3f 100%)"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent"></div>
+      <div class="relative mx-auto flex h-full max-w-7xl items-center px-4 pt-10"><div class="max-w-xl text-white">
+        <p class="text-sm font-bold tracking-widest text-sky-300">ZEUS VVVF</p>
+        <h2 class="mt-3 text-4xl font-black leading-tight sm:text-5xl">Comando eletrônico avançado para elevadores</h2>
+        <p class="mt-4 text-lg font-light text-white/85">Controle de velocidade para novas instalações e modernização, com suporte técnico dedicado.</p>
+        <a href="/produtos/quadros-de-comando" class="btn mt-8">Saiba mais</a></div></div>
+    </div>
+    <div class="slide absolute inset-0">
+      <div class="bg absolute inset-0 bg-cover bg-center" style="background-image:url('slides/slide-2.webp'),linear-gradient(120deg,#12394f 0%,#00796B 70%,#12394f 100%)"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent"></div>
+      <div class="relative mx-auto flex h-full max-w-7xl items-center px-4 pt-10"><div class="max-w-xl text-white">
+        <p class="text-sm font-bold tracking-widest text-emerald-300">LABORATÓRIO</p>
+        <h2 class="mt-3 text-4xl font-black leading-tight sm:text-5xl">Conserto de placas eletrônicas</h2>
+        <p class="mt-4 text-lg font-light text-white/85">Análise, reparo e testes em bancada. Acompanhe cada etapa pelo site.</p>
+        <a href="/servicos/conserto-de-placas-eletronicas" class="btn mt-8">Enviar minha placa</a></div></div>
+    </div>
+    <div class="slide absolute inset-0">
+      <div class="bg absolute inset-0 bg-cover bg-center" style="background-image:url('slides/slide-3.webp'),linear-gradient(120deg,#1b1d21 0%,#0889DC 80%,#1b1d21 100%)"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent"></div>
+      <div class="relative mx-auto flex h-full max-w-7xl items-center px-4 pt-10"><div class="max-w-xl text-white">
+        <p class="text-sm font-bold tracking-widest text-sky-300">ASSISTÊNCIA TÉCNICA</p>
+        <h2 class="mt-3 text-4xl font-black leading-tight sm:text-5xl">Suporte por rádio e telefone</h2>
+        <p class="mt-4 text-lg font-light text-white/85">Tire dúvidas sobre a operação dos comandos com quem conhece o equipamento.</p>
+        <a href="/contato" class="btn mt-8">Fale conosco</a></div></div>
+    </div>
+    <button id="prev" class="absolute left-4 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-white hover:bg-brand" aria-label="Slide anterior"><span class="ico">chevron_left</span></button>
+    <button id="next" class="absolute right-4 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-white hover:bg-brand" aria-label="Próximo slide"><span class="ico">chevron_right</span></button>
+    <div id="dots" class="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 gap-2" role="tablist" aria-label="Escolher slide"></div>
+  </div>
+</section>
+
+<!-- POR QUE ESCOLHER (faixa azul + cards sobrepostos) -->
+<section class="bg-brand pb-0 pt-16 text-center text-white">
+  <p class="text-xs font-bold">Tecnologia e atendimento de ponta</p>
+  <h2 class="mt-1 text-3xl font-bold">Por que nos escolher</h2>
+  <div class="mx-auto mt-10 grid max-w-7xl translate-y-16 gap-5 px-4 text-ink sm:grid-cols-2 lg:grid-cols-4">
+    <article class="bg-white px-6 py-8 shadow-card"><h3 class="font-bold">Equipe qualificada</h3><span class="ico mt-4 block text-5xl text-brand">groups</span><p class="mt-4 text-xs leading-relaxed text-mute">Técnicos e engenheiros com experiência em comandos eletrônicos para elevadores.</p></article>
+    <article class="bg-white px-6 py-8 shadow-card"><h3 class="font-bold">Linha completa</h3><span class="ico mt-4 block text-5xl text-brand">fact_check</span><p class="mt-4 text-xs leading-relaxed text-mute">Quadros de comando, indicadores e acessórios em um só fornecedor.</p></article>
+    <article class="bg-white px-6 py-8 shadow-card"><h3 class="font-bold">Entrega ágil</h3><span class="ico mt-4 block text-5xl text-brand">local_shipping</span><p class="mt-4 text-xs leading-relaxed text-mute">Envio rastreado pelos Correios e retorno rápido das placas consertadas.</p></article>
+    <article class="bg-white px-6 py-8 shadow-card"><h3 class="font-bold">Pós-venda sem dor de cabeça</h3><span class="ico mt-4 block text-5xl text-brand">verified_user</span><p class="mt-4 text-xs leading-relaxed text-mute">Suporte técnico por rádio, telefone e WhatsApp após a compra.</p></article>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 pt-40 lg:grid-cols-2">
+  <div class="relative">
+    <div class="absolute -left-4 -top-4 z-10 grid h-28 w-28 place-items-center bg-brand text-center text-white"><span><span class="block text-3xl font-black">[00]+</span><span class="text-xs">Anos de experiência</span></span></div>
+    <div class="aspect-[4/3] w-full bg-cover bg-center" style="background-image:url('img/empresa.webp'),linear-gradient(135deg,#0b2a3f,#0889DC)"></div>
+  </div>
+  <div>
+    <h2 class="text-3xl font-black">Shadow Sistemas</h2>
+    <p class="mt-5 text-sm leading-7 text-mute">Empresa paulistana especializada em eletrônica para elevadores. Desenvolvemos e comercializamos o comando Zeus VVVF e atendemos conservadoras, técnicos e administradoras com venda de componentes, assistência técnica e conserto de placas.</p>
+    <p class="mt-4 text-sm leading-7 text-mute">[Texto institucional definitivo a confirmar com o cliente.]</p>
+    <p class="mt-6 flex items-baseline gap-3"><span class="text-2xl font-bold text-brand">[000]+</span><span class="text-sm font-bold">PRODUTOS</span></p>
+    <a href="/a-empresa" class="btn mt-6">Ver mais</a>
+  </div>
+</section>
+
+<!-- BARRA CTA -->
+<section class="mx-auto max-w-7xl px-4">
+  <div class="flex flex-wrap items-center justify-between gap-4 bg-white px-8 py-6 shadow-card"><p class="font-bold">Procurando o produto certo?</p><a href="/orcamento" class="btn">Solicitar orçamento</a></div>
+</section>
+
+<!-- PRODUTOS EM DESTAQUE -->
+<section class="mx-auto max-w-7xl px-4 py-16">
+  <p class="eyebrow text-center normal-case">Mais procurados</p>
+  <h2 class="title mt-1 text-center">Produtos em destaque</h2>
+  <div class="mt-10 grid grid-cols-2 border-l border-t border-slate-200 lg:grid-cols-4">
+    <!-- [VUE] v-for="p in featuredProducts" -->
+    <article class="group border-b border-r border-slate-200 p-6 text-center"><div class="mx-auto grid h-36 place-items-center"><span class="ico text-7xl text-slate-300 transition group-hover:scale-110 group-hover:text-brand">developer_board</span></div><h3 class="mt-4 text-xs font-bold">Quadro de Comando Zeus VVVF</h3><a href="/produtos/quadros-de-comando/zeus-vvvf" class="mt-2 block text-xs text-brand">ver mais</a><button class="mt-3 text-xs font-bold text-brand underline" data-quote>+ Adicionar ao orçamento</button></article>
+    <article class="group border-b border-r border-slate-200 p-6 text-center"><div class="mx-auto grid h-36 place-items-center"><span class="ico text-7xl text-slate-300 transition group-hover:scale-110 group-hover:text-brand">pin</span></div><h3 class="mt-4 text-xs font-bold">Indicador de Posição</h3><a href="/produtos/indicadores" class="mt-2 block text-xs text-brand">ver mais</a><button class="mt-3 text-xs font-bold text-brand underline" data-quote>+ Adicionar ao orçamento</button></article>
+    <article class="group border-b border-r border-slate-200 p-6 text-center"><div class="mx-auto grid h-36 place-items-center"><span class="ico text-7xl text-slate-300 transition group-hover:scale-110 group-hover:text-brand">memory</span></div><h3 class="mt-4 text-xs font-bold">Placa Principal</h3><a href="/produtos" class="mt-2 block text-xs text-brand">ver mais</a><button class="mt-3 text-xs font-bold text-brand underline" data-quote>+ Adicionar ao orçamento</button></article>
+    <article class="group border-b border-r border-slate-200 p-6 text-center"><div class="mx-auto grid h-36 place-items-center"><span class="ico text-7xl text-slate-300 transition group-hover:scale-110 group-hover:text-brand">radio_button_checked</span></div><h3 class="mt-4 text-xs font-bold">Botoeira de Cabine</h3><a href="/produtos/acessorios" class="mt-2 block text-xs text-brand">ver mais</a><button class="mt-3 text-xs font-bold text-brand underline" data-quote>+ Adicionar ao orçamento</button></article>
+    <article class="group border-b border-r border-slate-200 p-6 text-center"><div class="mx-auto grid h-36 place-items-center"><span class="ico text-7xl text-slate-300 transition group-hover:scale-110 group-hover:text-brand">electrical_services</span></div><h3 class="mt-4 text-xs font-bold">Inversor de Frequência</h3><a href="/produtos" class="mt-2 block text-xs text-brand">ver mais</a><button class="mt-3 text-xs font-bold text-brand underline" data-quote>+ Adicionar ao orçamento</button></article>
+    <article class="group border-b border-r border-slate-200 p-6 text-center"><div class="mx-auto grid h-36 place-items-center"><span class="ico text-7xl text-slate-300 transition group-hover:scale-110 group-hover:text-brand">settings_input_component</span></div><h3 class="mt-4 text-xs font-bold">Placa de Chamada</h3><a href="/produtos" class="mt-2 block text-xs text-brand">ver mais</a><button class="mt-3 text-xs font-bold text-brand underline" data-quote>+ Adicionar ao orçamento</button></article>
+    <article class="group border-b border-r border-slate-200 p-6 text-center"><div class="mx-auto grid h-36 place-items-center"><span class="ico text-7xl text-slate-300 transition group-hover:scale-110 group-hover:text-brand">cable</span></div><h3 class="mt-4 text-xs font-bold">Cabos e Chicotes</h3><a href="/produtos/acessorios" class="mt-2 block text-xs text-brand">ver mais</a><button class="mt-3 text-xs font-bold text-brand underline" data-quote>+ Adicionar ao orçamento</button></article>
+    <article class="group border-b border-r border-slate-200 p-6 text-center"><div class="mx-auto grid h-36 place-items-center"><span class="ico text-7xl text-slate-300 transition group-hover:scale-110 group-hover:text-brand">build</span></div><h3 class="mt-4 text-xs font-bold">Ferramenta de Serviço</h3><a href="/produtos/acessorios" class="mt-2 block text-xs text-brand">ver mais</a><button class="mt-3 text-xs font-bold text-brand underline" data-quote>+ Adicionar ao orçamento</button></article>
+  </div>
+</section>
+
+<!-- BANNER ESCURO -->
+<section class="relative bg-night bg-cover bg-center py-20 text-white" style="background-image:linear-gradient(90deg,rgba(10,12,14,.92),rgba(10,12,14,.65)),url('img/modernizacao.webp')">
+  <div class="mx-auto max-w-7xl px-4"><div class="max-w-xl lg:ml-auto lg:mr-24">
+    <p class="text-xs font-bold tracking-widest text-white/70">ZEUS VVVF</p>
+    <h2 class="mt-2 text-3xl font-black uppercase leading-tight sm:text-4xl">Modernização de comandos para elevadores</h2>
+    <p class="mt-4 text-sm leading-6 text-white/80">Atualize o comando do seu elevador com mais desempenho, menos desgaste e mais conforto aos usuários.</p>
+    <div class="mt-6 flex gap-3"><div class="h-24 w-40 bg-cover bg-center" style="background-image:linear-gradient(135deg,#00796B,#0b2a3f)"></div><div class="h-24 w-24 bg-cover bg-center" style="background-image:linear-gradient(135deg,#9aa3ab,#2A2C2F)"></div></div>
+    <a href="/servicos/modernizacao" class="btn mt-8">Ver projeto</a>
+  </div></div>
+</section>
+
+<!-- BLOG -->
+<section class="mx-auto max-w-7xl px-4 py-16">
+  <p class="eyebrow text-center normal-case">Novidades do nosso blog</p>
+  <h2 class="title mt-1 text-center">Conhecimento</h2>
+  <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <!-- [VUE] v-for="post in latestPosts" -->
+    <a href="/blog/quando-modernizar-o-comando" class="block bg-white shadow-card"><div class="h-40 bg-slate-100 bg-cover bg-center" style="background-image:linear-gradient(135deg,#E6F3FC,#cfe6f5)"></div><div class="p-5"><span class="inline-block bg-brand px-2 py-0.5 text-[11px] font-bold text-white">09 dez 2026</span><h3 class="mt-3 text-sm font-bold">Quando modernizar o comando do elevador?</h3><p class="mt-2 text-xs text-mute">Sinais de que o comando antigo já está custando mais do que deveria.</p><span class="mt-3 block text-xs text-brand">Detalhes</span></div></a>
+    <a href="/blog/defeitos-em-placas" class="block bg-white shadow-card"><div class="h-40 bg-slate-100" style="background-image:linear-gradient(135deg,#d9f3ee,#E6F3FC)"></div><div class="p-5"><span class="inline-block bg-brand px-2 py-0.5 text-[11px] font-bold text-white">02 dez 2026</span><h3 class="mt-3 text-sm font-bold">Defeitos comuns em placas de elevador</h3><p class="mt-2 text-xs text-mute">O que costuma falhar e quando vale a pena consertar.</p><span class="mt-3 block text-xs text-brand">Detalhes</span></div></a>
+    <a href="/blog/o-que-e-vvvf" class="block bg-white shadow-card"><div class="h-40 bg-slate-100" style="background-image:linear-gradient(135deg,#E6F3FC,#e9edf1)"></div><div class="p-5"><span class="inline-block bg-brand px-2 py-0.5 text-[11px] font-bold text-white">25 nov 2026</span><h3 class="mt-3 text-sm font-bold">O que é VVVF e por que importa</h3><p class="mt-2 text-xs text-mute">Entenda o controle de velocidade em motores de corrente alternada.</p><span class="mt-3 block text-xs text-brand">Detalhes</span></div></a>
+    <a href="/blog/manutencao-preventiva" class="block bg-white shadow-card"><div class="h-40 bg-slate-100" style="background-image:linear-gradient(135deg,#cfe6f5,#d9f3ee)"></div><div class="p-5"><span class="inline-block bg-brand px-2 py-0.5 text-[11px] font-bold text-white">18 nov 2026</span><h3 class="mt-3 text-sm font-bold">Manutenção preventiva do comando eletrônico</h3><p class="mt-2 text-xs text-mute">Rotinas simples que evitam paradas inesperadas.</p><span class="mt-3 block text-xs text-brand">Detalhes</span></div></a>
+  </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer class="bg-night text-sm text-white/75">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-2 lg:grid-cols-4">
+    <div><p class="text-2xl font-black text-white">ZEUS <span class="text-brand">COMANDOS</span></p><p class="mt-1 text-xs tracking-widest">SHADOW SISTEMAS</p><p class="mt-5 text-xs">Comandos, placas e assistência técnica para elevadores.</p>
+      <div class="mt-5 flex gap-2"><a href="#" class="grid h-8 w-8 place-items-center bg-brand text-xs font-black text-white" aria-label="Facebook">f</a><a href="#" class="grid h-8 w-8 place-items-center bg-brand text-xs font-black text-white" aria-label="LinkedIn">in</a></div></div>
+    <nav aria-label="Navegação rápida"><h3 class="font-bold text-white">Navegação rápida</h3><ul class="mt-4 grid gap-2 text-xs"><li><a href="/">• Home</a></li><li><a href="/a-empresa">• A Empresa</a></li><li><a href="/produtos">• Produtos</a></li><li><a href="/blog">• Conhecimento</a></li><li><a href="/downloads">• Downloads</a></li><li><a href="/contato">• Contato</a></li></ul></nav>
+    <nav aria-label="Categorias"><h3 class="font-bold text-white">Categorias</h3><ul class="mt-4 grid gap-2 text-xs"><li><a href="/produtos/quadros-de-comando">• Quadros de comando</a></li><li><a href="/produtos/indicadores">• Indicadores</a></li><li><a href="/produtos/acessorios">• Acessórios</a></li><li><a href="/servicos/conserto-de-placas-eletronicas">• Conserto de placas</a></li><li><a href="/servicos/assistencia-tecnica-e-manutencao">• Assistência técnica</a></li></ul></nav>
+    <div><h3 class="font-bold text-white">Fale conosco</h3><ul class="mt-4 grid gap-3 text-xs"><li class="flex gap-2"><span class="ico text-base text-brand">call</span><a href="tel:+551121438136">(11) 2143-8136 / 2143-3257</a></li><li class="flex gap-2"><span class="ico text-base text-brand">chat</span><a href="https://wa.me/5511994755415">WhatsApp (11) 99475-5415</a></li><li class="flex gap-2"><span class="ico text-base text-brand">mail</span><a href="mailto:contato@shadowsistemas.com.br">contato@shadowsistemas.com.br</a></li><li class="flex gap-2"><span class="ico text-base text-brand">location_on</span><span>Rua Eugênio Gaudêncio Costa, 39 — Vila União, São Paulo/SP — CEP 03920-040</span></li></ul></div>
+  </div>
+  <div class="border-t border-white/10 py-4"><div class="mx-auto flex max-w-7xl items-center justify-between px-4 text-xs"><p>© 2026 Shadow Sistemas. Todos os direitos reservados.</p><a href="#" class="grid h-9 w-9 place-items-center bg-brand text-white" aria-label="Voltar ao topo"><span class="ico">keyboard_arrow_up</span></a></div></div>
+</footer>
+
+<!-- Contato flutuante lateral -->
+<aside class="fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 flex-col overflow-hidden rounded-l-lg bg-white text-center text-[10px] shadow-pill md:flex" aria-label="Contato rápido">
+  <a href="https://wa.me/5511994755415" class="grid w-14 place-items-center gap-0.5 px-1 py-3 hover:bg-brand-soft"><span class="ico text-2xl text-emerald-600">chat</span>WhatsApp</a>
+  <a href="mailto:contato@shadowsistemas.com.br" class="grid w-14 place-items-center gap-0.5 border-t border-slate-100 px-1 py-3 hover:bg-brand-soft"><span class="ico text-2xl text-brand">mail</span>E-mail</a>
+  <a href="/orcamento" class="grid w-14 place-items-center gap-0.5 border-t border-slate-100 px-1 py-3 hover:bg-brand-soft"><span class="ico text-2xl text-brand">request_quote</span>Orçamento</a>
+</aside>
+
+<script>
+  // Menu móvel
+  const mb = document.getElementById('menuBtn'), mn = document.getElementById('mobileNav');
+  mb.addEventListener('click', () => { const open = mn.classList.toggle('hidden') === false; mb.setAttribute('aria-expanded', open); });
+
+  // Slideshow 100% com zoom suave (CSS Ken Burns no slide ativo)
+  const slides = [...document.querySelectorAll('#hero .slide')], dots = document.getElementById('dots');
+  let cur = 0, timer;
+  slides.forEach((_, i) => { const b = document.createElement('button'); b.className = 'h-1.5 w-8 rounded-full bg-white/50 transition'; b.setAttribute('role','tab'); b.setAttribute('aria-label','Slide ' + (i+1)); b.onclick = () => go(i, true); dots.appendChild(b); });
+  function go(n, user) {
+    n = (n + slides.length) % slides.length; if (n === cur && !user) return;
+    const old = slides[cur]; old.classList.remove('is-active'); old.classList.add('is-leaving'); setTimeout(() => old.classList.remove('is-leaving'), 1000);
+    slides[n].classList.add('is-active'); cur = n;
+    [...dots.children].forEach((d, i) => { d.classList.toggle('bg-white', i === n); d.classList.toggle('bg-white/50', i !== n); d.setAttribute('aria-selected', i === n); });
+    if (user) restart();
+  }
+  const restart = () => { clearInterval(timer); timer = setInterval(() => go(cur + 1), 6500); };
+  document.getElementById('prev').onclick = () => go(cur - 1, true);
+  document.getElementById('next').onclick = () => go(cur + 1, true);
+  const hero = document.getElementById('hero');
+  hero.addEventListener('mouseenter', () => clearInterval(timer)); hero.addEventListener('mouseleave', restart);
+  go(0, true);
+
+  // Lista de orçamento (demonstração)
+  document.querySelectorAll('[data-quote]').forEach(b => b.addEventListener('click', () => { b.textContent = '✓ Adicionado'; b.disabled = true; }));
+</script>
+</body>
+</html>

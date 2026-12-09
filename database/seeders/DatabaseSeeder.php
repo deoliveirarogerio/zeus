@@ -15,6 +15,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(SettingSeeder::class);
+
         $email = env('ADMIN_EMAIL', 'admin@exemplo.com.br');
         $password = env('ADMIN_PASSWORD') ?: ($this->isLocal() ? 'password' : Str::password(16));
 

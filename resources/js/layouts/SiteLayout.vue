@@ -1,8 +1,35 @@
 <script setup lang="ts">
+import FloatingContact from '@/components/site/FloatingContact.vue';
+import PageBanner from '@/components/site/PageBanner.vue';
+import PillNav from '@/components/site/PillNav.vue';
+import SiteFooter from '@/components/site/SiteFooter.vue';
+import SiteHeader from '@/components/site/SiteHeader.vue';
+import TopBar from '@/components/site/TopBar.vue';
+import { router } from '@inertiajs/vue3';
+import { useEventListener } from '@vueuse/core';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
+
 /**
  * Layout do site público.
- * Etapa 2 completa este layout com TopBar, SiteHeader, PillNav, SiteFooter e FloatingContact.
+ * - Páginas internas: passe `title` (e opcionalmente `description`/`breadcrumbs`) para a faixa do topo.
+ * - Home: use o slot `hero` (HeroSlider) no lugar da faixa.
+ * O menu em pílula fica sobreposto à borda superior do hero/faixa.
  */
+defineProps<{
+    title?: string;
+    description?: string;
+    breadcrumbs?: { label: string; href?: string }[];
+}>();
+
+const menuOpen = ref(false);
+
+// Fecha o menu móvel ao navegar e com a tecla Esc (só no navegador; nada disso roda no SSR).
+let removeNavigateListener: (() => void) | undefined;
+onMounted(() => (removeNavigateListener = router.on('navigate', () => (menuOpen.value = false))));
+onBeforeUnmount(() => removeNavigateListener?.());
+useEventListener('keydown', (event: KeyboardEvent) => {
+    if (event.key === 'Escape') menuOpen.value = false;
+});
 </script>
 
 <template>
@@ -11,16 +38,20 @@
             Pular para o conteúdo
         </a>
 
-        <header class="bg-brand text-white">
-            <div class="site-container flex h-10 items-center text-sm">Shadow Sistemas</div>
-        </header>
+        <TopBar />
+        <SiteHeader :menu-open="menuOpen" @toggle-menu="menuOpen = !menuOpen" />
 
         <main id="conteudo" class="flex-1">
+            <div class="relative">
+                <PillNav :mobile-open="menuOpen" />
+                <slot name="hero">
+                    <PageBanner v-if="title" :title="title" :description="description" :breadcrumbs="breadcrumbs" />
+                </slot>
+            </div>
             <slot />
         </main>
 
-        <footer class="bg-night text-white/80">
-            <div class="site-container py-8 text-sm">&copy; {{ new Date().getFullYear() }} Shadow Sistemas. Todos os direitos reservados.</div>
-        </footer>
+        <SiteFooter />
+        <FloatingContact />
     </div>
 </template>

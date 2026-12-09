@@ -1,7 +1,7 @@
 # Zeus Comandos / Shadow Sistemas — Instruções de Desenvolvimento
 
 > **Para a IA da IDE:** leia este arquivo inteiro antes de qualquer tarefa e trate-o como a fonte da verdade do projeto. Em caso de dúvida entre este documento e uma suposição sua, siga o documento ou pergunte. Não instale pacotes fora da lista da seção 3 sem pedir aprovação.
-> **Referência visual:** `shadow-sistemas-home-v2.html` (mesma pasta). Ele define cores, fonte, espaçamentos e estrutura da home. Reproduza fielmente com componentes Vue.
+> **Referência visual:** `docs/shadow-sistemas-home-v2.html`. Ele define cores, fonte, espaçamentos e estrutura da home. Reproduza fielmente com componentes Vue.
 > **Idioma:** interface, rotas, mensagens e comentários em **português do Brasil**. Código (variáveis, classes, tabelas) em inglês.
 
 ---
@@ -379,7 +379,7 @@ Decisões tomadas durante a implementação. Atualize esta seção quando algo m
 - **Idioma/fuso:** `APP_LOCALE=pt_BR`, `APP_TIMEZONE=America/Sao_Paulo`; traduções em `lang/pt_BR`.
 - **Contraste (WCAG AA):** texto branco sobre `brand` (#0889DC) tem contraste ≈ 3,7:1, insuficiente para texto normal (mínimo 4,5:1); sobre `brand-dark` (#0670B4) ≈ 5,3:1. No painel a cor primária é `brand-dark`. No site, usar `brand` em fundos com texto grande/negrito (≥ 18,66px negrito) ou ícones, e `brand-dark` em botões e links de texto pequeno. Validar com o cliente se o tom dos botões pode escurecer.
 - **Pacotes herdados do starter kit (fora da lista da seção 3), mantidos para a UI do painel:** `radix-vue`, `class-variance-authority`, `clsx`, `tailwind-merge`, `tailwindcss-animate`. **Pendente de aprovação**; removidos: `@headlessui/vue`, `lucide`, `@tailwindcss/forms`, `laravel/sail`.
-- **Referência visual:** o arquivo `shadow-sistemas-home-v2.html` citado no topo **não está no repositório**. Necessário antes da Etapa 2.
+- **Referência visual:** `docs/shadow-sistemas-home-v2.html` (recebida antes da Etapa 2).
 
 ### Etapa 1 (autenticação e painel)
 - **Rotas do painel** em `routes/admin.php`, prefixo `/admin`, **URIs em português** (`/admin/login`, `/admin/esqueci-a-senha`, `/admin/usuarios`, `/admin/minha-conta`) e **nomes de rota em inglês** (`admin.users.index`...). Os módulos seguintes seguem o mesmo padrão (ex.: `/admin/produtos` → `admin.products.*`).
@@ -389,3 +389,14 @@ Decisões tomadas durante a implementação. Atualize esta seção quando algo m
 - **2FA:** não implementado nesta etapa (opcional na seção 9); fica para a Etapa 10.
 - **Painel sem SSR** (middleware `DisableInertiaSsr`); o SSR atende só o site público.
 - **Logo:** `resources/images/logo-zeus.png|webp` (recortada da arte enviada pelo cliente, 513×295, fundo transparente). Não coloque arquivos em `public/build`: a pasta é apagada a cada build.
+
+### Etapa 2 (settings e layout do site)
+- **`settings`:** um registro por grupo (`company`, `contact`, `address`, `social`) com JSON; leitura e gravação por `App\Services\SettingService` (cache até o próximo salvamento; campos desconhecidos são ignorados). Editável em `/admin/configuracoes` (só administrador). Compartilhado com todas as páginas como prop `site`. `SettingSeeder` grava os dados da referência só se a tabela estiver vazia. Ordem de instalação: `php artisan migrate` **antes** de `php artisan db:seed`.
+- **WhatsApp:** número em `settings.contact.whatsapp` (padrão: `WHATSAPP_NUMBER` do `.env`). Links montados por `WhatsappLinkService` (PHP) e `whatsappHref()` (`resources/js/lib/format.ts`).
+- **Ícones do site:** SVG do `lucide-vue-next`, traço 1,5 (equivalente ao peso 300), em vez da fonte Material Symbols do Google (sem requisição externa).
+- **Logo:** imagem do cliente no cabeçalho; no rodapé escuro, versão em texto da referência (o "COMANDOS" preto da arte não aparece sobre o fundo `night`). Pendente: logo vetorial/versão negativa (seção 19).
+- **Menu em pílula:** `z-40`, acima do cabeçalho (na referência o cabeçalho `z-30` cobre a metade de cima da pílula); o cabeçalho ganhou `lg:pb-9` porque a logo em imagem é mais alta que a logo em texto da referência.
+- **Páginas internas:** `SiteLayout` com `title`/`breadcrumbs` exibe a faixa `PageBanner` (escura) sob a pílula; a home usa o slot `hero`.
+- **Submenu Produtos:** prop global `navCategories`, vazia até a Etapa 4.
+- **Contraste:** o layout segue as cores da referência (`bg-brand` com texto branco pequeno na TopBar e nos botões `.btn`), o que **não atinge WCAG AA**. Para corrigir basta trocar `bg-brand` por `bg-brand-dark` em `.btn` (`resources/css/app.css`) e em `TopBar.vue`. **Aguardando decisão do cliente.**
+- **Conferência visual:** capturas com Chrome headless em 360/768/1280 px (360 px via iframe, porque o headless não renderiza abaixo de ~500 px).
