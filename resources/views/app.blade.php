@@ -10,7 +10,7 @@
         <link rel="preload" href="{{ Vite::asset('resources/fonts/lato/lato-900.woff2') }}" as="font" type="font/woff2" crossorigin>
 
         @routes
-        @vite(['resources/js/app.ts', "resources/js/pages/{$page['component']}.vue"])
+        @vite(['resources/css/app.css', 'resources/js/app.ts', "resources/js/pages/{$page['component']}.vue"])
         @inertiaHead
         {{-- Título padrão só quando o SSR não respondeu (evita <title> duplicado). --}}
         @if (empty($__inertiaSsrResponse))
