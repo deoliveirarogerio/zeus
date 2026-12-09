@@ -65,6 +65,14 @@ export interface SiteSettings {
 export interface NavCategory {
     name: string;
     href: string;
+    children?: NavCategory[];
+}
+
+/** Opção de seletor com valor numérico (ex.: categorias, produtos). */
+export interface IdOption {
+    value: number;
+    label: string;
+    group?: string;
 }
 
 export interface SharedData {

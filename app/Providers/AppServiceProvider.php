@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -20,6 +21,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Model::shouldBeStrict(! $this->app->isProduction());
+
+        // URIs do painel em português: /admin/produtos/novo e /admin/produtos/{id}/editar.
+        Route::resourceVerbs(['create' => 'novo', 'edit' => 'editar']);
 
         // Política de senha (seção 12).
         Password::defaults(fn () => $this->app->isProduction()

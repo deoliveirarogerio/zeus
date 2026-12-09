@@ -37,14 +37,19 @@ const page = usePage<SharedData>();
                         class="invisible absolute left-0 top-full z-30 min-w-56 pt-4 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100"
                     >
                         <li class="bg-white py-2 shadow-card">
-                            <Link
-                                v-for="category in page.props.navCategories"
-                                :key="category.href"
-                                :href="category.href"
-                                class="block px-5 py-2 font-normal hover:bg-brand-soft hover:text-brand-dark"
-                            >
-                                {{ category.name }}
-                            </Link>
+                            <template v-for="category in page.props.navCategories" :key="category.href">
+                                <Link :href="category.href" class="block px-5 py-2 font-normal hover:bg-brand-soft hover:text-brand-dark">
+                                    {{ category.name }}
+                                </Link>
+                                <Link
+                                    v-for="child in category.children ?? []"
+                                    :key="child.href"
+                                    :href="child.href"
+                                    class="block py-2 pl-9 pr-5 text-sm font-normal text-mute hover:bg-brand-soft hover:text-brand-dark"
+                                >
+                                    {{ child.name }}
+                                </Link>
+                            </template>
                         </li>
                     </ul>
                 </li>
@@ -66,6 +71,14 @@ const page = usePage<SharedData>();
                 <ul v-if="item.hasCategories && page.props.navCategories.length" class="mb-2 ml-3 border-l border-brand-soft">
                     <li v-for="category in page.props.navCategories" :key="category.href">
                         <Link :href="category.href" class="block px-3 py-2 font-normal text-mute hover:text-brand">{{ category.name }}</Link>
+                        <Link
+                            v-for="child in category.children ?? []"
+                            :key="child.href"
+                            :href="child.href"
+                            class="block py-2 pl-7 pr-3 text-sm font-normal text-mute hover:text-brand"
+                        >
+                            {{ child.name }}
+                        </Link>
                     </li>
                 </ul>
             </li>

@@ -1,5 +1,5 @@
 import type { NavItem } from '@/types';
-import { Download, FileText, Images, LayoutDashboard, MessageSquareQuote, Newspaper, Package, Settings, Users } from 'lucide-vue-next';
+import { Download, FileText, FolderTree, Images, LayoutDashboard, MessageSquareQuote, Newspaper, Package, Settings, Users } from 'lucide-vue-next';
 
 /**
  * Menu do painel. Um item só aparece quando a rota existe (módulo já implementado)
@@ -9,6 +9,7 @@ export const adminNav: NavItem[] = [
     { title: 'Painel', routeName: 'admin.dashboard', icon: LayoutDashboard },
     { title: 'Orçamentos', routeName: 'admin.quote-requests.index', icon: MessageSquareQuote, module: 'quotes' },
     { title: 'Produtos', routeName: 'admin.products.index', icon: Package, module: 'products' },
+    { title: 'Categorias', routeName: 'admin.product-categories.index', icon: FolderTree, module: 'products' },
     { title: 'Slides', routeName: 'admin.slides.index', icon: Images, module: 'slides' },
     { title: 'Blog', routeName: 'admin.posts.index', icon: Newspaper, module: 'blog' },
     { title: 'Downloads', routeName: 'admin.downloads.index', icon: Download, module: 'downloads' },

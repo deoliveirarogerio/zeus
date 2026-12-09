@@ -21,3 +21,10 @@ export const whatsappHref = (number: string | null | undefined, message?: string
     if (!d) return null;
     return `https://wa.me/${d}${message ? `?text=${encodeURIComponent(message)}` : ''}`;
 };
+
+/** Tamanho de arquivo legível em pt-BR: 1536 -> "2 KB", 2621440 -> "2,5 MB". */
+export const formatBytes = (bytes: number | null | undefined): string => {
+    if (!bytes) return '';
+    if (bytes >= 1048576) return `${(bytes / 1048576).toFixed(1).replace('.', ',')} MB`;
+    return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+};

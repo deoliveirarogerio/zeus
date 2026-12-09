@@ -24,4 +24,8 @@ Route::get('produtos/{category}', [ProductController::class, 'category'])->name(
 Route::get('produtos/{category}/{product}', [ProductController::class, 'show'])->name('products.show');
 
 Route::get('downloads', [DownloadController::class, 'index'])->name('downloads.index');
+Route::get('downloads/{download}', [DownloadController::class, 'show'])
+    ->middleware('throttle:30,1')
+    ->whereNumber('download')
+    ->name('downloads.show');
 Route::get('contato', [ContactController::class, 'show'])->name('contact');

@@ -23,4 +23,10 @@ return [
     // Nome jurídico/comercial exibido na TopBar e nos dados estruturados.
     'company_name' => env('SITE_COMPANY_NAME', 'Zeus Comandos'),
 
+    // Disco das imagens públicas (produtos, categorias). Em produção pode ser s3/r2.
+    'media_disk' => env('SITE_MEDIA_DISK', 'public'),
+
+    // Disco dos arquivos da área de downloads (entregues por rota, com contador).
+    'downloads_disk' => env('SITE_DOWNLOADS_DISK', 'local'),
+
 ];

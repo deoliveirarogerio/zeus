@@ -9,9 +9,9 @@ it('nega o módulo de usuários a quem não é administrador', function (string 
     $other = User::factory()->create();
 
     $this->actingAs($user)->get('/admin/usuarios')->assertForbidden();
-    $this->actingAs($user)->get('/admin/usuarios/create')->assertForbidden();
+    $this->actingAs($user)->get('/admin/usuarios/novo')->assertForbidden();
     $this->actingAs($user)->post('/admin/usuarios', [])->assertForbidden();
-    $this->actingAs($user)->get("/admin/usuarios/{$other->id}/edit")->assertForbidden();
+    $this->actingAs($user)->get("/admin/usuarios/{$other->id}/editar")->assertForbidden();
     $this->actingAs($user)->delete("/admin/usuarios/{$other->id}")->assertForbidden();
 })->with(['editor', 'commercial']);
 

@@ -120,4 +120,42 @@
     .title {
         @apply text-3xl font-black tracking-tight text-ink sm:text-4xl;
     }
+
+    /* HTML do editor rico (descrição de produto e, depois, artigos do blog). */
+    .rich-text {
+        @apply text-base leading-8 text-ink;
+    }
+    .rich-text > * + * {
+        @apply mt-4;
+    }
+    .rich-text h2 {
+        @apply mt-10 text-2xl font-black;
+    }
+    .rich-text h3 {
+        @apply mt-8 text-xl font-bold;
+    }
+    .rich-text h4 {
+        @apply mt-6 text-lg font-bold;
+    }
+    .rich-text ul {
+        @apply list-disc space-y-2 pl-6 marker:text-brand-dark;
+    }
+    .rich-text ol {
+        @apply list-decimal space-y-2 pl-6 marker:font-bold marker:text-brand-dark;
+    }
+    .rich-text a {
+        @apply font-bold text-brand-dark underline underline-offset-2 hover:text-ink;
+    }
+    .rich-text blockquote {
+        @apply border-l-4 border-brand pl-4 italic text-mute;
+    }
+    .rich-text hr {
+        @apply my-8 border-slate-200;
+    }
+    .rich-text code {
+        @apply bg-brand-soft px-1 text-sm;
+    }
+    .rich-text img {
+        @apply h-auto max-w-full;
+    }
 }
