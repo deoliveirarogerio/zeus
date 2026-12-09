@@ -136,3 +136,23 @@ it('mostra na home só os slides ativos e dentro do período, na ordem', functio
 
     $this->get('/')->assertInertia(fn (Assert $page) => $page->has('slides', 3));
 });
+
+it('volta para a lista com aviso ao abrir, salvar ou excluir um slide que já foi excluído', function () {
+    $admin = User::factory()->create();
+
+    $this->actingAs($admin)->from('/admin/slides')->get('/admin/slides/999/editar')
+        ->assertRedirect('/admin/slides')
+        ->assertSessionHas('error');
+
+    $this->actingAs($admin)->from('/admin/slides/999/editar')->put('/admin/slides/999', ['title' => 'x'])
+        ->assertStatus(303)
+        ->assertRedirect('/admin/slides/999/editar');
+
+    $this->actingAs($admin)->from('/admin/slides')->delete('/admin/slides/999')->assertRedirect('/admin/slides');
+
+    // Sem página anterior do painel, vai para o painel inicial.
+    $this->flushHeaders()->actingAs($admin)->get('/admin/slides/999/editar')->assertRedirect('/admin');
+
+    // No site, continua 404.
+    $this->get('/produtos/indicadores/nao-existe')->assertNotFound();
+});

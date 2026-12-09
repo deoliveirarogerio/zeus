@@ -159,3 +159,49 @@
         @apply h-auto max-w-full;
     }
 }
+
+/* HeroSlider: fade entre slides e zoom suave no slide ativo (portado de docs/referencia-home-v2.html). */
+.hero-slide {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 1s ease,
+        visibility 1s;
+}
+.hero-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+}
+.hero-slide .hero-slide-bg {
+    transform: scale(1);
+}
+.hero-slide.is-active .hero-slide-bg {
+    animation: hero-kenburns 8s ease-out forwards;
+}
+/* O slide que sai mantém o zoom enquanto some, para não haver "pulo". */
+.hero-slide.is-leaving {
+    opacity: 0;
+    visibility: visible;
+}
+.hero-slide.is-leaving .hero-slide-bg {
+    transform: scale(1.08);
+}
+.hero-slide.is-reduced .hero-slide-bg {
+    animation: none;
+    transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide .hero-slide-bg {
+        animation: none;
+    }
+}
+
+@keyframes hero-kenburns {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.08);
+    }
+}

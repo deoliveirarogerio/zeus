@@ -6,6 +6,10 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 /**
  * Carrossel do topo da home (seção 6): 100% da largura, fade de 1s, zoom suave (Ken Burns) de 8s,
  * autoplay a cada 6,5s com pausa no mouse/foco, setas, indicadores, teclado e prefers-reduced-motion.
+ *
+ * O CSS do fade/zoom fica em resources/css/app.css (classes hero-slide*), e não em <style scoped>:
+ * o id de escopo do Vue pode diferir entre o HTML do SSR e o CSS do cliente (Vite dev x build),
+ * e aí todos os slides apareceriam sobrepostos.
  */
 export interface Slide {
     id?: string;
@@ -101,7 +105,10 @@ onBeforeUnmount(() => {
             <div
                 v-for="(slide, index) in slides"
                 :key="slide.id ?? index"
-                :class="['slide absolute inset-0', { 'is-active': index === current, 'is-leaving': index === leaving, reduced: reducedMotion }]"
+                :class="[
+                    'hero-slide absolute inset-0',
+                    { 'is-active': index === current, 'is-leaving': index === leaving, 'is-reduced': reducedMotion },
+                ]"
                 role="group"
                 aria-roledescription="slide"
                 :aria-label="`${index + 1} de ${slides.length}`"
@@ -116,7 +123,7 @@ onBeforeUnmount(() => {
                         width="1920"
                         height="720"
                         sizes="100vw"
-                        class="bg absolute inset-0 h-full w-full object-cover"
+                        class="hero-slide-bg absolute inset-0 h-full w-full object-cover"
                         :loading="index === 0 ? 'eager' : 'lazy'"
                         :fetchpriority="index === 0 ? 'high' : 'auto'"
                     />
@@ -176,52 +183,3 @@ onBeforeUnmount(() => {
         </div>
     </section>
 </template>
-
-<style scoped>
-/* Fade entre slides e zoom suave no slide ativo (portado de docs/referencia-home-v2.html). */
-.slide {
-    opacity: 0;
-    visibility: hidden;
-    transition:
-        opacity 1s ease,
-        visibility 1s;
-}
-.slide.is-active {
-    opacity: 1;
-    visibility: visible;
-    z-index: 1;
-}
-.slide .bg {
-    transform: scale(1);
-}
-.slide.is-active .bg {
-    animation: kenburns 8s ease-out forwards;
-}
-/* O slide que sai mantém o zoom enquanto some, para não haver "pulo". */
-.slide.is-leaving {
-    opacity: 0;
-    visibility: visible;
-}
-.slide.is-leaving .bg {
-    transform: scale(1.08);
-}
-.slide.reduced .bg,
-.slide.reduced.is-active .bg {
-    animation: none;
-    transform: none;
-}
-@keyframes kenburns {
-    from {
-        transform: scale(1);
-    }
-    to {
-        transform: scale(1.08);
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .slide .bg,
-    .slide.is-active .bg {
-        animation: none;
-    }
-}
-</style>
