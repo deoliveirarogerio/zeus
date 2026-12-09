@@ -165,11 +165,11 @@ quote_requests        id, protocol (ORC-AAAA-000001), name, company, document nu
                       source/utm json, consent_at, consent_ip, internal_notes, timestamps
 quote_items           id, quote_request_id, product_id nullable, product_name_snapshot, sku_snapshot, quantity, notes
 quote_attachments     id, quote_request_id, path, original_name, mime, size
-post_categories       id, name, slug, description, position, seo_title, seo_description
-posts                 id, post_category_id, author_id, title, slug, excerpt, content (HTML sanitizado), cover_path, cover_alt,
+blog_categories       id, name, slug, description, position, active, seo_title, seo_description
+blog_posts            id, blog_category_id, author_id, title, slug, excerpt, content (HTML sanitizado), cover_path, cover_alt,
                       status (draft|scheduled|published), published_at, reading_time, views_count, seo_title, seo_description,
                       og_image_path nullable
-tags / post_tag       id, name, slug  /  post_id, tag_id
+blog_tags / blog_post_tag   id, name, slug  /  blog_post_id, blog_tag_id
 downloads             id, title, description, file_path (disco privado ou público), type (manual|catalog|datasheet|software),
                       product_id nullable, downloads_count, active
 pages                 id, key (about|services|privacy|terms|…), title, slug, content json/HTML, seo_*
@@ -178,7 +178,9 @@ contact_messages      id, name, email, phone, subject, message, consent_at, cons
 redirects             id, from_path, to_path, code (301)
 ```
 
-Índices: `slug` únicos, `status+published_at` em posts, `active+position` em slides/categorias, `status+created_at` em quote_requests. Usar **soft deletes** em products, posts e quote_requests.
+**Separação por domínio (decisão do cliente):** o blog tem tabelas próprias com prefixo `blog_` (`blog_categories`, `blog_posts`, `blog_tags`, `blog_post_tag`), sem nada em comum com as categorias de produtos (`product_categories`). Assim dá para exportar só um dos lados, ex.: `mysqldump zeus blog_categories blog_posts blog_tags blog_post_tag > blog.sql` ou `mysqldump zeus product_categories products product_images product_attributes product_files downloads > catalogo.sql`.
+
+Índices: `slug` únicos, `status+published_at` em blog_posts, `active+position` em slides/categorias, `status+created_at` em quote_requests. Usar **soft deletes** em products, blog_posts e quote_requests.
 
 ---
 
@@ -237,6 +239,7 @@ Regras de negócio:
 - Listagem: busca por nome/SKU, filtro por categoria, paginação de 12.
 
 ### 10.4 Blog completo
+- **Categorias iniciais (seeder):** **Notícias** e **Curiosidades**; outras podem ser criadas no painel. No menu do site o blog aparece como "Conhecimento".
 - **Categorias** (uma por artigo) e **tags** (várias), **imagem de capa** obrigatória (com `alt`) para publicar, **resumo**, conteúdo rico, autor, **tempo de leitura** (calculado), **status** rascunho/agendado/publicado (agendamento via `schedule:run`), imagem OG opcional (1200×630), SEO por artigo (título e descrição), slug editável, contador de leituras (com proteção contra bot simples).
 - Lista `/blog`: cards com capa, data, categoria, título, resumo; filtro por categoria e tag, busca, paginação de 9; barra lateral ou faixa de categorias.
 - Artigo: capa, título, data, categoria, autor, índice automático dos H2 (opcional), conteúdo, **compartilhamento**, artigos relacionados (mesma categoria/tags), CTA para orçamento, **JSON-LD `Article`** e `BreadcrumbList`.
