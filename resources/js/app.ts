@@ -1,0 +1,25 @@
+import '../css/app.css';
+
+import { createInertiaApp } from '@inertiajs/vue3';
+import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
+import { createPinia } from 'pinia';
+import type { DefineComponent } from 'vue';
+import { createSSRApp, h } from 'vue';
+import { ZiggyVue } from 'ziggy-js';
+
+const appName = import.meta.env.VITE_APP_NAME || 'Zeus Comandos';
+
+createInertiaApp({
+    title: (title) => (title ? `${title} | ${appName}` : appName),
+    resolve: (name) => resolvePageComponent(`./pages/${name}.vue`, import.meta.glob<DefineComponent>('./pages/**/*.vue')),
+    setup({ el, App, props, plugin }) {
+        createSSRApp({ render: () => h(App, props) })
+            .use(plugin)
+            .use(createPinia())
+            .use(ZiggyVue)
+            .mount(el);
+    },
+    progress: {
+        color: '#0889DC',
+    },
+});

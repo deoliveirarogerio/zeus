@@ -1,0 +1,382 @@
+# Zeus Comandos / Shadow Sistemas — Instruções de Desenvolvimento
+
+> **Para a IA da IDE:** leia este arquivo inteiro antes de qualquer tarefa e trate-o como a fonte da verdade do projeto. Em caso de dúvida entre este documento e uma suposição sua, siga o documento ou pergunte. Não instale pacotes fora da lista da seção 3 sem pedir aprovação.
+> **Referência visual:** `shadow-sistemas-home-v2.html` (mesma pasta). Ele define cores, fonte, espaçamentos e estrutura da home. Reproduza fielmente com componentes Vue.
+> **Idioma:** interface, rotas, mensagens e comentários em **português do Brasil**. Código (variáveis, classes, tabelas) em inglês.
+
+---
+
+## 1. Objetivo e escopo
+
+Site institucional + **catálogo de produtos somente para orçamento** (sem carrinho de compra, sem preço, sem gateway) + **blog completo** + **painel administrativo**, para a Shadow Sistemas (marca de produto: Zeus Comandos, comandos eletrônicos para elevadores).
+
+**Dentro do escopo desta fase**
+- Site público: Home, A Empresa, Serviços, Produtos (categorias + produto), Orçamento, Downloads, Blog (lista, categoria, artigo), Contato, páginas legais.
+- Painel admin: slides, produtos, categorias, orçamentos, blog, downloads, páginas, configurações, usuários.
+- SEO técnico, dados estruturados, SSR, LGPD, performance.
+
+**Fora do escopo (backlog, ver seção 18):** newsletter própria, chatbot, módulo de ordens de serviço de conserto, multi-idioma, área de parceiros.
+
+### Aviso sobre a referência visual
+O cliente aprovou o **estilo** de um site de terceiros (layout, cor, tipografia). Reproduza só o estilo. **Não copie** imagens, logotipos, textos ou nomes de marcas desse site, nem marcas de terceiros (Otis, Kone, Monarch etc.) em conteúdo do site. Todo conteúdo é da Shadow Sistemas.
+
+---
+
+## 2. Stack
+
+| Camada | Escolha |
+|---|---|
+| Backend | PHP 8.3+, **Laravel 12** |
+| Frontend | **Vue 3** (`<script setup>`, Composition API), **Inertia.js 2** |
+| Estilo | **Tailwind CSS** (versão do starter kit do Laravel 12; ver tokens na seção 4) |
+| Build | Vite |
+| Banco | MySQL 8 / MariaDB 10.6+ |
+| Filas/cache | Redis (ou driver `database` em hospedagem simples) |
+| SSR | **Inertia SSR** (Node) nas páginas públicas, por causa de SEO/GEO |
+| Testes | Pest (backend), Vitest (componentes críticos, opcional) |
+| Qualidade | Laravel Pint, ESLint + Prettier, (opcional) Larastan |
+
+Ponto de partida recomendado: `laravel new zeus --using=laravel/vue-starter-kit` (Vue + Inertia + Tailwind) e remover o que não for usado. Se a hospedagem não rodar Node para SSR, usar o fallback: páginas públicas em **Blade** com ilhas Vue, mantendo o admin em Inertia. Decidir isso na Etapa 0.
+
+---
+
+## 3. Pacotes autorizados
+
+**Composer:** `inertiajs/inertia-laravel`, `tightenco/ziggy`, `intervention/image` (v3, driver GD/Imagick), `spatie/laravel-sluggable`, `spatie/laravel-sitemap`, `mews/purifier` (sanitizar HTML do editor), `spatie/laravel-permission` (se houver mais de um perfil), `pestphp/pest`, `laravel/pint`.
+**NPM:** `vue`, `@inertiajs/vue3`, `pinia`, `@vueuse/core`, `@tiptap/vue-3` + extensões (`starter-kit`, `image`, `link`, `placeholder`), `lucide-vue-next` (ícones do admin), `vee-validate` + `zod` (opcional).
+**Ícones do site público:** Material Symbols (peso 300), como no HTML de referência, ou SVGs locais.
+**Fonte:** Lato (400/700/900), **auto-hospedada** (LGPD e performance).
+
+---
+
+## 3.1 Variáveis de ambiente (.env)
+
+```
+APP_NAME="Zeus Comandos"
+APP_URL=https://www.exemplo.com.br
+DB_*=...
+MAIL_*=...                      # SMTP transacional
+QUOTE_NOTIFY_TO=comercial@...   # recebe novos orçamentos
+WHATSAPP_NUMBER=5511994755415   # só dígitos
+TURNSTILE_SITE_KEY= / TURNSTILE_SECRET_KEY=   # anti-spam
+FILESYSTEM_DISK=public          # ou s3/r2 em produção
+```
+
+---
+
+## 4. Design system (tokens extraídos do HTML de referência)
+
+| Token | Valor | Uso |
+|---|---|---|
+| `brand` | `#0889DC` | Topo, botões, links, selos, cards de data |
+| `brand-dark` | `#0670B4` | Hover dos botões |
+| `brand-soft` | `#E6F3FC` | Fundos suaves, hover |
+| `ink` | `#222427` | Texto principal |
+| `night` | `#2A2C2F` | Rodapé, banners escuros |
+| `mute` | `#6B7280` | Texto secundário |
+| Fonte | **Lato** 300/400/700/900 | Títulos 900/700, texto 400 |
+| Sombra `card` | `0 8px 30px rgba(15,40,70,.10)` | Cards |
+| Sombra `pill` | `0 6px 24px rgba(0,0,0,.18)` | Menu em pílula |
+| Forma | **cantos retos** em botões e cards; **pílula** só no menu e nos botões de seta | |
+
+Definir os tokens no tema do Tailwind (arquivo de configuração ou bloco `@theme`, conforme a versão instalada) e **nunca usar cores hexadecimais soltas nos componentes**.
+
+Regras gerais: contraste mínimo WCAG AA, foco visível em todos os elementos interativos, tamanho mínimo de texto 12px (preferir 14px+ no corpo), layout mobile-first (360 / 768 / 1024 / 1280).
+
+---
+
+## 5. Componentes do site público (Vue)
+
+Pasta `resources/js/components/site/`. Cada componente recebe dados por props (vindos do Inertia).
+
+| Componente | Descrição | Dados |
+|---|---|---|
+| `TopBar` | Faixa azul fina: nome da empresa à esquerda, seletor de idioma (visual; só PT nesta fase) à direita | settings |
+| `SiteHeader` | Logo, 3 blocos de contato (e-mail, telefone, WhatsApp com ícone em quadrado azul), redes sociais | settings |
+| `PillNav` | Menu **em pílula branca sobre a base do topo do hero** (sobreposto, `-translate-y-1/2`), itens: Home, A Empresa, Produtos (com submenu de categorias), Serviços, Conhecimento (blog), Downloads, Contato + ícone de busca. No celular vira menu retrátil | categorias |
+| `HeroSlider` | Ver seção 6 | slides |
+| `FeatureCards` | Faixa azul com eyebrow + título e 4 cards brancos **sobrepostos** à faixa (translate-y), ícone grande, título e texto curto | settings/pages |
+| `AboutSection` | Imagem à esquerda com **selo azul** "N+ anos" no canto, texto à direita, contador "N+ PRODUTOS", botão | page `a-empresa` |
+| `CtaBar` | Barra branca com sombra: "Procurando o produto certo?" + botão Solicitar orçamento | fixo |
+| `ProductGrid` | Eyebrow + título centralizados, grade 4×2 (2 colunas no celular) com bordas finas, imagem do produto, nome, "ver mais" e "+ Adicionar ao orçamento" | produtos em destaque |
+| `DarkBanner` | Seção escura com imagem de fundo, título em caixa-alta, texto, 2 miniaturas e botão | page/settings |
+| `PostCard` | Imagem de capa, selo azul com data, título, resumo, "Detalhes" | posts |
+| `SiteFooter` | Fundo `night`: marca + redes, navegação rápida, categorias, contato (telefones, WhatsApp, e-mail, endereço); barra inferior com copyright e botão "voltar ao topo" | settings |
+| `FloatingContact` | Barra lateral fixa à direita: WhatsApp, E-mail, Orçamento (oculta no celular; no celular, botão flutuante de WhatsApp) | settings |
+| `QuoteBadge` | Contador da lista de orçamento no cabeçalho | store Pinia |
+| `ShareButtons` | Compartilhamento do blog (seção 10.4) | post |
+| `CookieBanner` | Consentimento LGPD | — |
+
+---
+
+## 6. HeroSlider (requisito específico do cliente)
+
+- **Largura 100% da viewport** (sem container limitando a imagem). O texto sobreposto fica dentro de container `max-w-7xl`.
+- Altura: 460px (mobile), 540px (tablet), 620px (desktop). Imagens **1920×720 WebP**, tamanhos responsivos via `srcset`; **primeiro slide com `fetchpriority="high"`**, demais com `loading="lazy"`.
+- **Zoom suave a cada troca de imagem** (efeito Ken Burns): o slide ativo faz `scale(1)` → `scale(1.08)` em ~8s, `ease-out`. O slide que sai mantém `scale(1.08)` enquanto some, para não haver "pulo".
+- Transição entre slides: **fade de 1s**; autoplay a cada **6,5s**, pausa ao passar o mouse, retoma ao sair.
+- Controles: setas circulares laterais, indicadores (traços) centralizados embaixo, navegação por teclado.
+- Acessibilidade: `aria-roledescription="carrossel"`, `aria-live` desligado no autoplay, `aria-label` nos botões. Respeitar `prefers-reduced-motion` (sem zoom e sem autoplay).
+- Cada slide vem do painel: imagem, **título, subtítulo, texto do botão, link, ordem, ativo, período de exibição (opcional)**. Texto é HTML real (não texto dentro da imagem, por SEO e acessibilidade).
+- Implementação de referência (CSS e JS) está no HTML de referência: portar para `HeroSlider.vue` com `ref`, `onMounted`, `onBeforeUnmount` (limpar timers).
+
+---
+
+## 7. Estrutura de pastas
+
+```
+app/
+  Http/Controllers/Site/        HomeController, PageController, ProductController, QuoteController,
+                                BlogController, DownloadController, ContactController, SitemapController
+  Http/Controllers/Admin/       DashboardController, SlideController, ProductCategoryController, ProductController,
+                                QuoteRequestController, PostCategoryController, PostController, DownloadController,
+                                PageController, SettingController, UserController, MediaUploadController
+  Http/Requests/                um FormRequest por ação de escrita
+  Http/Middleware/              HandleInertiaRequests (props globais: settings, categorias, menu, flash)
+  Models/  Policies/  Actions/  (ex.: CreateQuoteRequest, ProcessImageUpload)
+  Mail/    Jobs/  Services/     (ImageService, SeoService, WhatsappLinkService)
+resources/js/
+  pages/Site/…  pages/Admin/…   layouts/SiteLayout.vue, AdminLayout.vue
+  components/site/  components/admin/  components/ui/
+  stores/quote.ts               (Pinia: lista de orçamento)
+  composables/                  useSeo, useShare, useQuote
+  ssr.ts  app.ts
+database/migrations, seeders, factories
+tests/Feature, tests/Unit
+```
+
+Regras: controllers finos; regra de negócio em `Actions`/`Services`; validação sempre em `FormRequest`; autorização em `Policy`; nada de lógica em rotas.
+
+---
+
+## 8. Modelagem de dados (migrations)
+
+```
+users                 id, name, email, password, role (admin|editor|commercial), active, last_login_at, 2fa (opcional)
+slides                id, title, subtitle, button_label, button_url, image_path, image_mobile_path nullable, position, active, starts_at, ends_at
+product_categories    id, parent_id nullable, name, slug, description, image_path, position, active, seo_title, seo_description
+products              id, category_id, name, slug, sku nullable, summary, description (HTML sanitizado), featured bool, active,
+                      position, seo_title, seo_description, views_count
+product_images        id, product_id, path, alt, position, is_cover
+product_attributes    id, product_id, name, value, position          (ficha técnica)
+product_files         id, product_id, download_id                    (manuais vinculados)
+quote_requests        id, protocol (ORC-AAAA-000001), name, company, document nullable, email, phone, city, state, message,
+                      elevator_data json nullable, status (new|in_analysis|sent|negotiating|won|lost), assigned_to nullable,
+                      source/utm json, consent_at, consent_ip, internal_notes, timestamps
+quote_items           id, quote_request_id, product_id nullable, product_name_snapshot, sku_snapshot, quantity, notes
+quote_attachments     id, quote_request_id, path, original_name, mime, size
+post_categories       id, name, slug, description, position, seo_title, seo_description
+posts                 id, post_category_id, author_id, title, slug, excerpt, content (HTML sanitizado), cover_path, cover_alt,
+                      status (draft|scheduled|published), published_at, reading_time, views_count, seo_title, seo_description,
+                      og_image_path nullable
+tags / post_tag       id, name, slug  /  post_id, tag_id
+downloads             id, title, description, file_path (disco privado ou público), type (manual|catalog|datasheet|software),
+                      product_id nullable, downloads_count, active
+pages                 id, key (about|services|privacy|terms|…), title, slug, content json/HTML, seo_*
+settings              key, value (json)      # contatos, redes, endereço, textos da home, números do "sobre"
+contact_messages      id, name, email, phone, subject, message, consent_at, consent_ip, handled_at
+redirects             id, from_path, to_path, code (301)
+```
+
+Índices: `slug` únicos, `status+published_at` em posts, `active+position` em slides/categorias, `status+created_at` em quote_requests. Usar **soft deletes** em products, posts e quote_requests.
+
+---
+
+## 9. Rotas
+
+### Públicas
+```
+GET  /                                   Home
+GET  /a-empresa                          Institucional
+GET  /servicos  /servicos/{slug}         Serviços (conteúdo editável via pages)
+GET  /produtos                           Catálogo (busca ?q=, categoria ?categoria=, paginação)
+GET  /produtos/{categoria}               Lista da categoria
+GET  /produtos/{categoria}/{produto}     Página do produto
+GET  /orcamento                          Formulário + lista de itens
+POST /orcamento                          Cria orçamento (throttle + captcha + honeypot)
+GET  /orcamento/enviado/{protocol}       Confirmação
+GET  /blog                               Lista (paginação, busca ?q=)
+GET  /blog/categoria/{slug}              Por categoria
+GET  /blog/tag/{slug}                    Por tag
+GET  /blog/{slug}                        Artigo
+GET  /blog/feed.xml                      RSS
+GET  /downloads   GET /downloads/{id}    Lista / download (contador)
+GET  /contato     POST /contato          Contato
+GET  /busca?q=                           Busca geral (produtos + blog)
+GET  /politica-de-privacidade   /termos-de-uso
+GET  /sitemap.xml   /robots.txt
+```
+### Admin (`/admin`, middleware `auth` + `verified` + Policy)
+CRUD (`resource`) para: slides, product-categories, products, post-categories, posts, tags, downloads, pages, users; `quote-requests` (index, show, update status/notes, export CSV); `settings` (edit/update); `uploads` (POST imagem do editor); `dashboard`. Login em `/admin/login`, recuperação de senha, bloqueio por tentativas, **2FA opcional** para admin.
+
+---
+
+## 10. Funcionalidades
+
+### 10.1 Painel administrativo
+- **Dashboard:** orçamentos por status (últimos 30 dias), orçamentos novos, produtos mais cotados, artigos mais lidos, downloads mais baixados, atalhos.
+- **Padrão de telas CRUD:** tabela com busca, filtros, ordenação, paginação, ações em lote (ativar/desativar/excluir), reordenação por arrastar (slides, categorias, imagens do produto), mensagens de sucesso/erro, confirmação de exclusão, estados de carregando/vazio.
+- **Upload de imagens:** validar tipo real (jpg/png/webp), limite 5 MB; **converter para WebP**, gerar tamanhos (ex.: 400, 800, 1200, 1920) e guardar `alt`. Arquivos do usuário nunca vão para `public` sem renomear.
+- **Editor rico (TipTap):** títulos, listas, tabelas simples, links, imagens (upload), citação. O HTML salvo passa por `Purifier` (lista branca de tags).
+- **Perfis:** `admin` (tudo), `editor` (blog, páginas, downloads), `commercial` (orçamentos, produtos). Policies por recurso.
+- **Auditoria simples:** quem criou/alterou produto, post e orçamento (campo `updated_by` ou tabela de log).
+
+### 10.2 Catálogo e orçamento (loja somente para orçamento)
+Regras de negócio:
+1. **Sem preço, sem carrinho de compra, sem pagamento.** Não criar campos de preço visíveis.
+2. Em cada produto há **dois botões**: **"Adicionar ao orçamento"** e **"Pedir no WhatsApp"** (link `https://wa.me/{WHATSAPP_NUMBER}?text=` com texto pré-preenchido: nome do produto, SKU e URL da página).
+3. A **lista de orçamento** é uma store Pinia persistida em `localStorage` (id, nome, sku, quantidade, observação); `QuoteBadge` mostra o total. O servidor **nunca confia** nos dados do cliente: ao enviar, busca os produtos pelo `id` e grava o **snapshot** (nome e SKU).
+4. Formulário `/orcamento`: itens (editar quantidade, remover), **dados do elevador (opcionais):** nº de paradas, velocidade, tipo de motor, tensão, marca do comando atual; observações; contato (nome, empresa, CNPJ/CPF, e-mail, telefone com máscara, cidade/UF); upload opcional de fotos/PDF (máx. 3 arquivos, 5 MB); **checkbox de consentimento LGPD**; captcha.
+5. Ao enviar: validar, criar `quote_request` + `quote_items` (transação), gerar **protocolo** `ORC-AAAA-000001`, enviar **e-mail ao comercial** (`QUOTE_NOTIFY_TO`) e **confirmação ao cliente** (via fila), limpar a lista, redirecionar à página de confirmação com botão de WhatsApp (mensagem com o protocolo).
+6. Admin: lista com filtros por status/período/responsável; tela de detalhe com itens, dados do elevador, anexos, **notas internas**, mudança de status (`new → in_analysis → sent → negotiating → won/lost`), responsável, exportação CSV.
+7. Pedido sem itens também é aceito (contato geral de orçamento).
+
+### 10.3 Produtos (admin e site)
+- Categoria hierárquica (2 níveis), produto com galeria (a capa é a primeira imagem), **ficha técnica** (atributos chave/valor), descrição rica, manuais/downloads vinculados, produtos relacionados (mesma categoria), destaque na home, ativo/inativo, SEO por produto.
+- Página do produto: galeria com zoom, ficha técnica em tabela, botões de ação (seção 10.2), downloads, relacionados, **JSON-LD `Product`** (sem `offers`).
+- Listagem: busca por nome/SKU, filtro por categoria, paginação de 12.
+
+### 10.4 Blog completo
+- **Categorias** (uma por artigo) e **tags** (várias), **imagem de capa** obrigatória (com `alt`) para publicar, **resumo**, conteúdo rico, autor, **tempo de leitura** (calculado), **status** rascunho/agendado/publicado (agendamento via `schedule:run`), imagem OG opcional (1200×630), SEO por artigo (título e descrição), slug editável, contador de leituras (com proteção contra bot simples).
+- Lista `/blog`: cards com capa, data, categoria, título, resumo; filtro por categoria e tag, busca, paginação de 9; barra lateral ou faixa de categorias.
+- Artigo: capa, título, data, categoria, autor, índice automático dos H2 (opcional), conteúdo, **compartilhamento**, artigos relacionados (mesma categoria/tags), CTA para orçamento, **JSON-LD `Article`** e `BreadcrumbList`.
+- **Compartilhamento em redes sociais (`ShareButtons`):** Facebook, X, LinkedIn, **WhatsApp**, Telegram, e-mail e **copiar link**; no celular usar a **Web Share API** (`navigator.share`) quando disponível. Links com `rel="noopener noreferrer"`, abrindo em nova janela; URLs com UTM (`utm_source=<rede>&utm_medium=social`). A página precisa ter **Open Graph e Twitter Card** corretos (seção 11), senão o compartilhamento sai sem imagem.
+- **RSS** em `/blog/feed.xml`.
+
+### 10.5 Downloads
+Lista filtrável por tipo e produto, contador de downloads, arquivos fora de `public` com rota de entrega (`Storage::download`) quando necessário. Cadastro leve antes do download é opcional (flag por arquivo), a definir com o cliente.
+
+### 10.6 Contato e páginas
+Formulário de contato com protocolo simples, consentimento LGPD, captcha e e-mail ao comercial. Mapa do Google carregado **sob demanda** (clique) para respeitar LGPD e performance. Páginas institucionais e legais editáveis no painel.
+
+---
+
+## 11. SEO, GEO e SSR
+
+- **SSR ligado** nas páginas públicas. `<Head>` do Inertia com `title`, `meta description`, **canonical**, `robots`, **Open Graph** (`og:title`, `og:description`, `og:image` 1200×630, `og:type`, `og:url`) e **Twitter Card** (`summary_large_image`). Criar o composable `useSeo()` e o `SeoService` (padrões globais + sobrescrita por entidade).
+- **Dados estruturados (JSON-LD):** `Organization` e `LocalBusiness` (home), `Product`, `Article`, `BreadcrumbList`, `FAQPage` (onde houver FAQ), `WebSite` com `SearchAction`.
+- `sitemap.xml` dinâmico (páginas, categorias, produtos, artigos), `robots.txt`, **redirecionamentos 301** do site antigo (tabela `redirects` + middleware).
+- URLs semânticas, breadcrumbs visíveis, `h1` único por página, imagens com `alt` e `width/height` (evita CLS).
+- **GEO (respostas de IA):** páginas com respostas diretas e estruturadas (blocos "O que é", "Como funciona", "Perguntas frequentes"), dados da empresa consistentes (nome, endereço, telefone) em todo o site, autoria e **data de atualização** nos artigos, arquivo opcional `llms.txt` descrevendo a empresa e as páginas-chave.
+- Meta: Lighthouse **≥ 90** (Performance, Acessibilidade, Boas práticas, SEO) na Home, Produto e Artigo; LCP < 2,5s, CLS < 0,1, INP < 200ms.
+
+---
+
+## 12. Segurança e LGPD
+
+- HTTPS obrigatório (HSTS), CSRF, escape de saída, `Purifier` em todo HTML vindo do editor, Eloquent/bindings (sem SQL cru com entrada do usuário), headers de segurança (CSP, X-Frame-Options, Referrer-Policy).
+- **Rate limiting:** login, `POST /orcamento`, `POST /contato`, busca, downloads. **Captcha (Turnstile)** + **honeypot** nos formulários públicos.
+- Uploads: validar MIME real e extensão, limitar tamanho e quantidade, renomear, armazenar fora de execução. Nunca expor caminho interno.
+- Senhas com hash (bcrypt/argon2), política de senha, bloqueio por tentativas, 2FA opcional no admin.
+- **LGPD:** Política de Privacidade e Termos, banner de cookies com categorias (necessários / analytics / marketing), **scripts de analytics só após consentimento**, consentimento registrado (data, IP, texto aceito) nos formulários, rotina de retenção e exclusão de dados de orçamentos e contatos, canal para solicitação de titular.
+- Backups: banco diário, arquivos semanal, retenção de 30 dias, teste de restauração mensal. Logs de erro centralizados (Sentry ou similar).
+
+---
+
+## 13. Performance
+
+- Imagens: WebP/AVIF, `srcset`/`sizes`, `loading="lazy"` (exceto LCP), dimensões explícitas.
+- Fontes auto-hospedadas com `font-display: swap`; ícones em SVG ou subset.
+- Cache: `Cache::remember` na Home (slides, destaques, últimos posts) invalidado ao salvar no admin; `route:cache`, `config:cache`, `view:cache` no deploy; OPcache ativo.
+- Code splitting por página (Inertia) e carregamento tardio de editor/gráficos só no admin. Evitar N+1 (`with()`), paginação em toda listagem.
+- Filas para e-mail e processamento de imagem; supervisor para workers.
+
+---
+
+## 14. Testes (Pest) — mínimo obrigatório
+
+- Orçamento: cria com itens, valida campos, rejeita honeypot/captcha, aplica rate limit, grava snapshot, envia e-mails (Mail fake), gera protocolo único.
+- Blog: só mostra publicados, respeita agendamento, slug único, SEO/OG presentes, categoria e tag filtram.
+- Produto: inativo não aparece, categoria filtra, busca funciona.
+- Admin: acesso negado sem login e sem permissão, CRUD de cada módulo, upload converte para WebP.
+- Sitemap contém só itens publicados; redirects 301 funcionam.
+- Rodar `pint`, `pest` e `npm run build` antes de cada entrega.
+
+---
+
+## 15. Roteiro de implementação (ordem sugerida)
+
+Cada etapa termina com testes passando e um commit. Peça à IA uma etapa por vez.
+
+| # | Etapa | Critério de aceite |
+|---|---|---|
+| 0 | Setup: Laravel 12 + Vue + Inertia + Tailwind, tokens, fonte Lato local, SSR, Pint/ESLint, CI | `npm run build` e `php artisan test` passam; home em branco com layout |
+| 1 | Autenticação do admin, perfis, `AdminLayout`, dashboard vazio | Login/logout, bloqueio por tentativas, policies |
+| 2 | `settings` + `SiteLayout` (TopBar, SiteHeader, PillNav, SiteFooter, FloatingContact) | Idêntico ao HTML de referência em 360/768/1280px |
+| 3 | Slides (admin) + `HeroSlider` | Zoom, fade, autoplay, 100% da largura, reduced-motion |
+| 4 | Categorias e produtos (admin + site), galeria, ficha técnica, downloads | CRUD completo, páginas e JSON-LD |
+| 5 | Lista de orçamento (Pinia), `POST /orcamento`, e-mails, painel de orçamentos | Fluxo ponta a ponta com protocolo e status |
+| 6 | Home completa (FeatureCards, About, CtaBar, ProductGrid, DarkBanner, blog) | Dados vindos do admin |
+| 7 | Blog completo (categorias, tags, capa, editor, agendamento, compartilhamento, RSS) | OG/Twitter válidos, share funcionando |
+| 8 | Páginas institucionais, contato, busca, legais, cookies | LGPD e formulários ok |
+| 9 | SEO final: sitemap, robots, redirects, schema, `llms.txt` | Lighthouse ≥ 90 |
+| 10 | Segurança, performance, backups, deploy, documentação | Checklist da seção 16 |
+
+---
+
+## 16. Checklist de entrega
+
+- [ ] Layout fiel ao HTML de referência em mobile, tablet e desktop
+- [ ] Hero 100% da largura com zoom suave e transição, respeitando `prefers-reduced-motion`
+- [ ] Orçamento funcionando sem preço/carrinho, com e-mails, protocolo e botão de WhatsApp por produto
+- [ ] Blog com categorias, capa, compartilhamento e Open Graph validados
+- [ ] Admin completo e permissões testadas
+- [ ] SEO técnico, JSON-LD, sitemap, redirects, SSR
+- [ ] LGPD (política, cookies, consentimentos), captcha e rate limit
+- [ ] Lighthouse ≥ 90, testes verdes, build de produção
+- [ ] Backups e monitoramento configurados, manual do admin entregue
+
+---
+
+## 17. Como pedir novas demandas à IA da IDE
+
+Modelo de pedido:
+
+```
+Leia INSTRUCOES-DESENVOLVIMENTO-ZEUS.md.
+Demanda: <o que quero>.
+Contexto: <página/tela/módulo afetado>.
+Regras: seguir a estrutura de pastas, tokens do design system e a lista de pacotes; sem novos pacotes sem avisar.
+Entrega: migrations, controller, FormRequest, Policy, páginas Vue, testes Pest e atualização deste .md se a regra de negócio mudar.
+```
+
+Regras para a IA: mudanças pequenas e verificáveis; rodar testes e lint; não alterar regras de negócio sem avisar; **atualizar este documento** quando a decisão mudar; perguntar quando o pedido for ambíguo.
+
+---
+
+## 18. Backlog (próximas fases, já previstos na arquitetura)
+
+1. **Newsletter própria:** inscrição com double opt-in, campanha automática a cada artigo publicado, descadastro com 1 clique, provedor de envio (SES/Brevo) com SPF/DKIM/DMARC, ou integração com a ferramenta que o cliente já usa. Migração da lista existente com limpeza, supressão e envio em ondas.
+2. **Chatbot** com base de conhecimento e transferência para o WhatsApp, com mensagem fixa de segurança para urgências de elevador.
+3. **Ordem de serviço de conserto de placas** com acompanhamento público do status.
+4. **Seletor de comando** (wizard por dados do elevador).
+5. **Área de parceiros** (conservadoras) e **multi-idioma** (o seletor de idioma do topo já existe visualmente).
+
+---
+
+## 19. Pendências com o cliente (conteúdo)
+
+- Logos vetoriais (Shadow e Zeus), fotos reais de produtos, laboratório, equipe e eventos; imagens dos slides (1920×720).
+- Texto institucional, anos de experiência, quantidade de produtos, e-mail oficial, links das redes sociais, CNPJ.
+- Lista de categorias e produtos iniciais com ficha técnica; manuais para download.
+- Quem recebe os orçamentos (e-mail e WhatsApp) e quem publica no blog.
+- Contas de analytics, Search Console e Google Business Profile.
+
+---
+
+## 20. Registro de decisões técnicas
+
+Decisões tomadas durante a implementação. Atualize esta seção quando algo mudar.
+
+### Etapa 0 (setup)
+- **Base:** `laravel/vue-starter-kit` **v1.0.2** (Laravel 12 + Inertia 2). O `dev-main` do starter kit já usa Laravel 13 / Inertia 3 e foi descartado por contrariar a seção 2. Framework atualizado para a última 12.x.
+- **PHP local:** Laragon `php-8.3.19` (o PHP 8.2 padrão do Laragon não atende a seção 2; o 8.4 instalado está sem extensões no `php.ini`). `composer.json` exige `php ^8.3`.
+- **Tailwind:** 3.4 (versão do starter kit v1.0.2). Tokens em `tailwind.config.js` (`brand`, `brand-dark`, `brand-soft`, `ink`, `night`, `mute`, sombras `card` e `pill`). Variáveis dos componentes de UI do painel em `resources/css/app.css`.
+- **Fonte:** Lato 300/400/400 itálico/700/900 em `resources/fonts/lato` (woff2, subset latin), `font-display: swap`, 400 e 900 com `preload`.
+- **SSR:** Inertia SSR ligado (`resources/js/ssr.ts`, `bootstrap/ssr/ssr.js`). **Requer Node no servidor de produção** (`php artisan inertia:start-ssr` sob supervisor). Se a hospedagem não tiver Node, aplicar o fallback da seção 2 (páginas públicas em Blade). **Confirmar a hospedagem com o cliente.**
+- **Vue fixado em 3.5.43** (`overrides` no `package.json`): a partir do Vue 3.5.44 o renderizador de servidor converte `innerHTML` em texto e o SSR do `@inertiajs/vue3` 2.3.29 passa a gerar `[object Promise]` no corpo da página. Rever ao atualizar o Inertia.
+- **Testes:** Pest 3, SQLite em memória (`phpunit.xml`), SSR desligado nos testes. Desenvolvimento e produção em MySQL (banco `zeus`, utf8mb4).
+- **Idioma/fuso:** `APP_LOCALE=pt_BR`, `APP_TIMEZONE=America/Sao_Paulo`; traduções em `lang/pt_BR`.
+- **Contraste (WCAG AA):** texto branco sobre `brand` (#0889DC) tem contraste ≈ 3,7:1, insuficiente para texto normal (mínimo 4,5:1); sobre `brand-dark` (#0670B4) ≈ 5,3:1. No painel a cor primária é `brand-dark`. No site, usar `brand` em fundos com texto grande/negrito (≥ 18,66px negrito) ou ícones, e `brand-dark` em botões e links de texto pequeno. Validar com o cliente se o tom dos botões pode escurecer.
+- **Pacotes herdados do starter kit (fora da lista da seção 3), mantidos para a UI do painel:** `radix-vue`, `class-variance-authority`, `clsx`, `tailwind-merge`, `tailwindcss-animate`. **Pendente de aprovação**; removidos: `@headlessui/vue`, `lucide`, `@tailwindcss/forms`, `laravel/sail`.
+- **Referência visual:** o arquivo `shadow-sistemas-home-v2.html` citado no topo **não está no repositório**. Necessário antes da Etapa 2.

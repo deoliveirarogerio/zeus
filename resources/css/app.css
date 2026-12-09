@@ -1,0 +1,112 @@
+/* Lato auto-hospedada (LGPD e performance). Subset latin. */
+@font-face {
+    font-family: 'Lato';
+    font-style: normal;
+    font-weight: 300;
+    font-display: swap;
+    src: url('../fonts/lato/lato-300.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Lato';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/lato/lato-400.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Lato';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/lato/lato-400-italic.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Lato';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../fonts/lato/lato-700.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Lato';
+    font-style: normal;
+    font-weight: 900;
+    font-display: swap;
+    src: url('../fonts/lato/lato-900.woff2') format('woff2');
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    /* Variáveis dos componentes de UI do painel. Primary = brand-dark (contraste AA com texto branco). */
+    :root {
+        --background: 0 0% 100%;
+        --foreground: 216 6% 14%;
+        --card: 0 0% 100%;
+        --card-foreground: 216 6% 14%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 216 6% 14%;
+        --primary: 203 93% 36%; /* brand-dark: contraste AA com texto branco */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 205 79% 94%;
+        --secondary-foreground: 203 93% 36%;
+        --muted: 220 14% 96%;
+        --muted-foreground: 220 9% 46%;
+        --accent: 205 79% 94%;
+        --accent-foreground: 216 6% 14%;
+        --destructive: 0 72% 51%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 220 13% 91%;
+        --input: 220 13% 87%;
+        --ring: 203 93% 45%;
+        --radius: 0.25rem;
+        --sidebar-background: 216 6% 17%;
+        --sidebar-foreground: 220 13% 91%;
+        --sidebar-primary: 203 93% 45%;
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 216 6% 23%;
+        --sidebar-accent-foreground: 0 0% 100%;
+        --sidebar-border: 216 6% 25%;
+        --sidebar-ring: 203 93% 45%;
+    }
+
+    * {
+        @apply border-border;
+    }
+
+    html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-background font-sans text-ink antialiased;
+    }
+
+    /* Foco visível em todos os elementos interativos (WCAG). */
+    :focus-visible {
+        @apply outline-none ring-2 ring-brand ring-offset-2;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+@layer components {
+    /* Container padrão do site público (mobile-first: 360 / 768 / 1024 / 1280). */
+    .site-container {
+        @apply mx-auto w-full max-w-7xl px-4 md:px-6 lg:px-8;
+    }
+}
