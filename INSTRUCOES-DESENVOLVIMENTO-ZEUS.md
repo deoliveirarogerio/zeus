@@ -239,7 +239,7 @@ Regras de negócio:
 - Listagem: busca por nome/SKU, filtro por categoria, paginação de 12.
 
 ### 10.4 Blog completo
-- **Categorias iniciais (seeder):** **Notícias** e **Curiosidades**; outras podem ser criadas no painel. No menu do site o item se chama **"Blog"** (decisão do cliente em 09/12/2026; antes era "Conhecimento"). Até a Etapa 7, `/blog` mostra uma página provisória "Em breve" (`Site/Blog/ComingSoon`, `noindex`).
+- **Categorias iniciais (seeder):** **Notícias** e **Curiosidades**; outras podem ser criadas no painel. No menu do site o item se chama **"Blog"** (decisão do cliente em 09/12/2026; antes era "Conhecimento").
 - **Categorias** (uma por artigo) e **tags** (várias), **imagem de capa** obrigatória (com `alt`) para publicar, **resumo**, conteúdo rico, autor, **tempo de leitura** (calculado), **status** rascunho/agendado/publicado (agendamento via `schedule:run`), imagem OG opcional (1200×630), SEO por artigo (título e descrição), slug editável, contador de leituras (com proteção contra bot simples).
 - Lista `/blog`: cards com capa, data, categoria, título, resumo; filtro por categoria e tag, busca, paginação de 9; barra lateral ou faixa de categorias.
 - Artigo: capa, título, data, categoria, autor, índice automático dos H2 (opcional), conteúdo, **compartilhamento**, artigos relacionados (mesma categoria/tags), CTA para orçamento, **JSON-LD `Article`** e `BreadcrumbList`.
@@ -457,6 +457,16 @@ Decisões tomadas durante a implementação. Atualize esta seção quando algo m
 - **Correção:** a seta "próximo" do HeroSlider ficava escondida sob a barra lateral de contato (fixa à direita a partir de `md`); agora fica em `right-24`.
 - **CSS do carrossel em `app.css` (classes `hero-slide*`), sem `<style scoped>`:** com SSR, o id de escopo do Vue difere entre o HTML do servidor (build) e o CSS do Vite dev, e os slides apareciam sobrepostos e sem navegação. **Regra: não usar `<style scoped>` em componentes do site renderizados no SSR**; prefira Tailwind ou classes globais com prefixo. Depois de `npm run build`, reinicie o SSR (`php artisan inertia:stop-ssr` e `inertia:start-ssr`).
 - **Registro inexistente no painel:** abrir, salvar ou excluir um registro que já foi excluído (ex.: lista antiga em outra aba ou restaurada pelo botão Voltar) não mostra mais a página 404: volta para a tela anterior do painel, recarregada, com o aviso "Este registro não existe mais" (`bootstrap/app.php`). No site, continua 404.
+
+### Etapa 7, parte 1 (blog no site)
+- **Antecipada a pedido do cliente** (para ver artigos no site antes da Etapa 6). A parte 2 é o painel: cadastro de artigos, categorias e tags, editor, upload de capa e imagem OG.
+- **Tabelas `blog_*`** conforme a seção 8, + `reading_time`, `views_count`, `og_image_path` e `updated_by`. Soft delete em `blog_posts`; as imagens só são apagadas na exclusão definitiva.
+- **Visibilidade:** o artigo aparece quando não é rascunho, `published_at` já passou e a categoria está ativa. "Agendado" vira visível sozinho na data (a consulta compara com a hora atual), sem depender de `schedule:run`.
+- **Rotas:** `/blog` (busca `?q=`, 9 por página), `/blog/categoria/{slug}`, `/blog/tag/{slug}`, `/blog/{slug}`, `/blog/feed.xml` (RSS 2.0, 20 últimos). Busca, tags e páginas seguintes levam `noindex, follow`.
+- **Artigo:** capa (WebP 400/800/1200), data, categoria, autor (ou o nome da empresa), tempo de leitura (200 palavras/min, calculado ao salvar), tags, compartilhamento (`ShareButtons`: WhatsApp, Facebook, X, LinkedIn, Telegram, e-mail, copiar link e Web Share API quando existe; links com UTM), "Leia também" (mesma categoria ou tags), CTA de orçamento, Open Graph, Twitter Card e JSON-LD `Article` + `BreadcrumbList`. Contador de leituras ignora robôs.
+- **Home:** seção "Novidades do nosso blog" com os 4 últimos artigos (adiantada da Etapa 6).
+- **Datas:** formatadas em pt-BR no fuso de São Paulo (`resources/js/lib/date.ts`), iguais no SSR e no navegador.
+- **Artigos de DEMONSTRAÇÃO (`BlogSeeder`):** 6 textos originais (2 Notícias, 4 Curiosidades) para mostrar o layout; **revisar ou excluir antes de publicar o site**. Capas em `database/seeders/assets/blog/` (1200×675), feitas a partir da foto do técnico enviada pelo cliente e das fotos do Unsplash já aprovadas (prédios, hall de elevadores e painel elétrico; origem acima). O seeder só roda se não houver categorias do blog.
 
 ### Regras de front-end
 - **Tamanhos de fonte em `rem`, base 16px:** texto corrido `text-base` (1rem); rótulos, menus e metadados no mínimo `text-sm` (0,875rem); títulos maiores conforme a referência. Não usar tamanhos fixos em px (`text-[13px]`). Exceção única: rótulos sob ícones da barra lateral de contato (`text-xs`).

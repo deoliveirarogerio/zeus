@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Site\BlogController;
 use App\Http\Controllers\Site\ContactController;
 use App\Http\Controllers\Site\DownloadController;
 use App\Http\Controllers\Site\HomeController;
@@ -35,7 +36,10 @@ Route::get('downloads/{download}', [DownloadController::class, 'show'])
     ->middleware('throttle:30,1')
     ->whereNumber('download')
     ->name('downloads.show');
-// Provisória até o blog (Etapa 7): evita 404 no menu "Blog".
-Route::inertia('blog', 'Site/Blog/ComingSoon')->name('blog.index');
+Route::get('blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('blog/feed.xml', [BlogController::class, 'feed'])->name('blog.feed');
+Route::get('blog/categoria/{slug}', [BlogController::class, 'category'])->name('blog.category');
+Route::get('blog/tag/{slug}', [BlogController::class, 'tag'])->name('blog.tag');
+Route::get('blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
 Route::get('contato', [ContactController::class, 'show'])->name('contact');

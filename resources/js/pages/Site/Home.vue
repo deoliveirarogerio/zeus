@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import AboutSection from '@/components/site/AboutSection.vue';
+import LatestPosts from '@/components/site/blog/LatestPosts.vue';
+import type { PostCardData } from '@/components/site/blog/PostCard.vue';
 import CtaBar from '@/components/site/CtaBar.vue';
 import DarkBanner from '@/components/site/DarkBanner.vue';
 import FeatureCards from '@/components/site/FeatureCards.vue';
@@ -15,6 +17,7 @@ defineProps<{
     about: { title: string; summary: string[]; years: number; counter: { value: string; label: string } };
     products: ProductCardData[];
     darkBanner: { eyebrow?: string; title: string; text: string; button_label?: string; button_url?: string };
+    posts: PostCardData[];
 }>();
 </script>
 
@@ -37,5 +40,6 @@ defineProps<{
         <CtaBar />
         <ProductGrid :products="products" eyebrow="Linha Zeus" title="Nossos produtos" />
         <DarkBanner v-bind="darkBanner" />
+        <LatestPosts :posts="posts" />
     </SiteLayout>
 </template>

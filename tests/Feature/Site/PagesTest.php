@@ -28,7 +28,7 @@ it('renderiza as páginas institucionais', function (string $url, string $compon
     ['/produtos/quadros-de-comando/zeus-vvvf', 'Site/Products/Show'],
     ['/downloads', 'Site/Downloads'],
     ['/contato', 'Site/Contact'],
-    ['/blog', 'Site/Blog/ComingSoon'],
+    ['/blog', 'Site/Blog/Index'],
 ]);
 
 it('retorna 404 para serviço, categoria ou produto inexistente', function (string $url) {
