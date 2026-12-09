@@ -7,7 +7,7 @@ use App\Services\SettingService;
 use Illuminate\Database\Seeder;
 
 /**
- * Dados iniciais de contato (site atual da empresa, shadowsistemas.com.br). Não sobrescreve o que já foi editado no painel.
+ * Dados iniciais de contato (site anterior da empresa). Não sobrescreve o que já foi editado no painel.
  * Pendências com o cliente (seção 19): CNPJ, razão social, horário de atendimento e LinkedIn.
  */
 class SettingSeeder extends Seeder
@@ -20,7 +20,7 @@ class SettingSeeder extends Seeder
 
         $settings->save([
             'company' => [
-                'name' => 'Shadow Sistemas',
+                'name' => 'Zeus Comandos',
                 'brand' => 'Zeus Comandos',
                 'tagline' => 'Comandos, placas e assistência técnica para elevadores.',
                 'document' => null,

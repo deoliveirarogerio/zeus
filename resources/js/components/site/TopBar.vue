@@ -10,7 +10,7 @@ const { site } = useSite();
 <template>
     <div class="bg-brand text-sm font-medium text-white">
         <div class="site-container flex items-center justify-between py-1.5">
-            <span>{{ site.company.name }} — {{ site.company.brand }}</span>
+            <span>{{ site.company.name }}</span>
             <span class="flex items-center gap-1" aria-label="Idioma: Português">
                 <Globe class="size-4" :stroke-width="1.5" aria-hidden="true" />
                 Português

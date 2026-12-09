@@ -1,14 +1,14 @@
-# Zeus Comandos / Shadow Sistemas — Instruções de Desenvolvimento
+# Zeus Comandos — Instruções de Desenvolvimento
 
 > **Para a IA da IDE:** leia este arquivo inteiro antes de qualquer tarefa e trate-o como a fonte da verdade do projeto. Em caso de dúvida entre este documento e uma suposição sua, siga o documento ou pergunte. Não instale pacotes fora da lista da seção 3 sem pedir aprovação.
-> **Referência visual:** `docs/shadow-sistemas-home-v2.html`. Ele define cores, fonte, espaçamentos e estrutura da home. Reproduza fielmente com componentes Vue.
+> **Referência visual:** `docs/referencia-home-v2.html`. Ele define cores, fonte, espaçamentos e estrutura da home. Reproduza fielmente com componentes Vue.
 > **Idioma:** interface, rotas, mensagens e comentários em **português do Brasil**. Código (variáveis, classes, tabelas) em inglês.
 
 ---
 
 ## 1. Objetivo e escopo
 
-Site institucional + **catálogo de produtos somente para orçamento** (sem carrinho de compra, sem preço, sem gateway) + **blog completo** + **painel administrativo**, para a Shadow Sistemas (marca de produto: Zeus Comandos, comandos eletrônicos para elevadores).
+Site institucional + **catálogo de produtos somente para orçamento** (sem carrinho de compra, sem preço, sem gateway) + **blog completo** + **painel administrativo**, para a Zeus Comandos (comandos eletrônicos para elevadores).
 
 **Dentro do escopo desta fase**
 - Site público: Home, A Empresa, Serviços, Produtos (categorias + produto), Orçamento, Downloads, Blog (lista, categoria, artigo), Contato, páginas legais.
@@ -18,7 +18,7 @@ Site institucional + **catálogo de produtos somente para orçamento** (sem carr
 **Fora do escopo (backlog, ver seção 18):** newsletter própria, chatbot, módulo de ordens de serviço de conserto, multi-idioma, área de parceiros.
 
 ### Aviso sobre a referência visual
-O cliente aprovou o **estilo** de um site de terceiros (layout, cor, tipografia). Reproduza só o estilo. **Não copie** imagens, logotipos, textos ou nomes de marcas desse site, nem marcas de terceiros (Otis, Kone, Monarch etc.) em conteúdo do site. Todo conteúdo é da Shadow Sistemas.
+O cliente aprovou o **estilo** de um site de terceiros (layout, cor, tipografia). Reproduza só o estilo. **Não copie** imagens, logotipos, textos ou nomes de marcas desse site, nem marcas de terceiros (Otis, Kone, Monarch etc.) em conteúdo do site. Todo conteúdo é da Zeus Comandos.
 
 ---
 
@@ -356,7 +356,7 @@ Regras para a IA: mudanças pequenas e verificáveis; rodar testes e lint; não 
 
 ## 19. Pendências com o cliente (conteúdo)
 
-- Logos vetoriais (Shadow e Zeus), fotos reais de produtos, laboratório, equipe e eventos; imagens dos slides (1920×720).
+- Logo vetorial da Zeus Comandos, fotos reais de produtos, laboratório, equipe e eventos; imagens dos slides (1920×720).
 - Texto institucional, anos de experiência, quantidade de produtos, e-mail oficial, links das redes sociais, CNPJ.
 - Lista de categorias e produtos iniciais com ficha técnica; manuais para download.
 - Quem recebe os orçamentos (e-mail e WhatsApp) e quem publica no blog.
@@ -379,7 +379,7 @@ Decisões tomadas durante a implementação. Atualize esta seção quando algo m
 - **Idioma/fuso:** `APP_LOCALE=pt_BR`, `APP_TIMEZONE=America/Sao_Paulo`; traduções em `lang/pt_BR`.
 - **Contraste (WCAG AA):** texto branco sobre `brand` (#0889DC) tem contraste ≈ 3,7:1, insuficiente para texto normal (mínimo 4,5:1); sobre `brand-dark` (#0670B4) ≈ 5,3:1. No painel a cor primária é `brand-dark`. No site, usar `brand` em fundos com texto grande/negrito (≥ 18,66px negrito) ou ícones, e `brand-dark` em botões e links de texto pequeno. Validar com o cliente se o tom dos botões pode escurecer.
 - **Pacotes herdados do starter kit (fora da lista da seção 3), mantidos para a UI do painel:** `radix-vue`, `class-variance-authority`, `clsx`, `tailwind-merge`, `tailwindcss-animate`. **Pendente de aprovação**; removidos: `@headlessui/vue`, `lucide`, `@tailwindcss/forms`, `laravel/sail`.
-- **Referência visual:** `docs/shadow-sistemas-home-v2.html` (recebida antes da Etapa 2).
+- **Referência visual:** `docs/referencia-home-v2.html` (recebida antes da Etapa 2).
 
 ### Etapa 1 (autenticação e painel)
 - **Rotas do painel** em `routes/admin.php`, prefixo `/admin`, **URIs em português** (`/admin/login`, `/admin/esqueci-a-senha`, `/admin/usuarios`, `/admin/minha-conta`) e **nomes de rota em inglês** (`admin.users.index`...). Os módulos seguintes seguem o mesmo padrão (ex.: `/admin/produtos` → `admin.products.*`).
@@ -402,7 +402,7 @@ Decisões tomadas durante a implementação. Atualize esta seção quando algo m
 - **Conferência visual:** capturas com Chrome headless em 360/768/1280 px (360 px via iframe, porque o headless não renderiza abaixo de ~500 px).
 
 ### Conteúdo migrado do site atual
-- **Fonte:** `zeuscomandos.com.br` redireciona para `shadowsistemas.com.br`; textos, produtos e contatos vieram de lá (empresa desde 1995, 17 mil+ equipamentos consertados, missão/visão/valores, 6 serviços, 8 produtos em 2 categorias, relatório de defeitos para assistência técnica). Os textos foram reorganizados para a web, mantendo as informações; **revisar com o cliente**.
+- **Fonte:** site anterior da empresa (`zeuscomandos.com.br`); textos, produtos e contatos vieram de lá (empresa desde 1995, 17 mil+ equipamentos consertados, missão/visão/valores, 6 serviços, 8 produtos em 2 categorias, relatório de defeitos para assistência técnica). Os textos foram reorganizados para a web, mantendo as informações; **revisar com o cliente**.
 - **Onde está:** `App\Services\SiteContentService`, fonte única e **provisória**. Nas Etapas 3 (slides), 4 (categorias, produtos, downloads), 6 e 8 (home, páginas) esses dados viram os seeders das tabelas e os controllers passam a ler do banco; as páginas Vue não mudam.
 - **Páginas públicas já no ar:** `/`, `/a-empresa`, `/servicos`, `/servicos/{slug}`, `/produtos` (busca `?q=`), `/produtos/{categoria}`, `/produtos/{categoria}/{produto}`, `/downloads`, `/contato` (só dados de contato; o formulário entra na Etapa 8).
 - **HeroSlider** já implementado conforme a seção 6 (dados provisórios); a Etapa 3 adiciona o cadastro de slides no painel.

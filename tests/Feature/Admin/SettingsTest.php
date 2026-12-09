@@ -8,7 +8,7 @@ use Inertia\Testing\AssertableInertia as Assert;
 function validSettings(array $overrides = []): array
 {
     return array_replace_recursive([
-        'company' => ['name' => 'Shadow Sistemas', 'brand' => 'Zeus Comandos', 'tagline' => 'Frase', 'document' => null],
+        'company' => ['name' => 'Zeus Comandos', 'brand' => 'Zeus Comandos', 'tagline' => 'Frase', 'document' => null],
         'contact' => ['email' => 'contato@exemplo.com.br', 'phones' => ['(11) 2143-8136', ''], 'whatsapp' => '55 (11) 99475-5415'],
         'address' => ['street' => 'Rua A, 1', 'district' => 'Centro', 'city' => 'São Paulo', 'state' => 'SP', 'zip' => '01000-000'],
         'social' => ['facebook' => 'https://facebook.com/zeus', 'instagram' => null, 'linkedin' => null, 'youtube' => null],

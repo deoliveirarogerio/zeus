@@ -24,7 +24,7 @@ defineProps<{
     <Head title="A Empresa">
         <meta
             name="description"
-            content="Desde 1995, a Shadow Sistemas conserta placas e módulos eletrônicos para elevadores e desenvolve o comando Zeus VVVF."
+            content="Desde 1995, a Zeus Comandos conserta placas e módulos eletrônicos para elevadores e desenvolve o comando Zeus VVVF."
         />
     </Head>
 
@@ -37,7 +37,7 @@ defineProps<{
                         <span class="text-sm leading-tight">Anos de experiência</span>
                     </span>
                 </div>
-                <img :src="company.image" alt="Shadow Sistemas" width="800" height="600" class="aspect-[4/3] w-full object-cover" />
+                <img :src="company.image" alt="Zeus Comandos" width="800" height="600" class="aspect-[4/3] w-full object-cover" />
             </div>
             <div>
                 <h2 class="title">{{ company.title }}</h2>

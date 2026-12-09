@@ -2,7 +2,7 @@ import defaultTheme from 'tailwindcss/defaultTheme';
 import animate from 'tailwindcss-animate';
 
 /**
- * Design system Zeus Comandos / Shadow Sistemas.
+ * Design system Zeus Comandos.
  * Tokens da seção 4 de INSTRUCOES-DESENVOLVIMENTO-ZEUS.md.
  * Regra: nunca usar cores hexadecimais soltas nos componentes; use estes tokens.
  *

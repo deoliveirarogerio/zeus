@@ -18,7 +18,6 @@ const backToTop = () => window.scrollTo({ top: 0, behavior: window.matchMedia('(
         <div class="site-container grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
             <div>
                 <p class="text-2xl font-black text-white">ZEUS <span class="text-brand">COMANDOS</span></p>
-                <p class="mt-1 text-sm uppercase tracking-widest">{{ site.company.name }}</p>
                 <p v-if="site.company.tagline" class="mt-5 text-sm">{{ site.company.tagline }}</p>
                 <div v-if="socials.length" class="mt-5 flex gap-2">
                     <a

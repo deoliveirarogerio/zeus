@@ -169,7 +169,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-/* Fade entre slides e zoom suave no slide ativo (portado de docs/shadow-sistemas-home-v2.html). */
+/* Fade entre slides e zoom suave no slide ativo (portado de docs/referencia-home-v2.html). */
 .slide {
     opacity: 0;
     visibility: hidden;

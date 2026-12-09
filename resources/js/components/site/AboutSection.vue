@@ -19,7 +19,7 @@ defineProps<{
                     <span class="text-sm leading-tight">Anos de experiência</span>
                 </span>
             </div>
-            <img :src="image" alt="Shadow Sistemas" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover" />
+            <img :src="image" alt="Zeus Comandos" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover" />
         </div>
         <div>
             <h2 class="text-3xl font-black">{{ title }}</h2>

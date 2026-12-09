@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "shadow-sistemas/zeus",
+    "name": "zeus-comandos/site",
     "type": "project",
-    "description": "Zeus Comandos / Shadow Sistemas: site institucional, catálogo para orçamento, blog e painel administrativo.",
+    "description": "Zeus Comandos: site institucional, catálogo para orçamento, blog e painel administrativo.",
     "keywords": [
         "laravel",
         "inertia",

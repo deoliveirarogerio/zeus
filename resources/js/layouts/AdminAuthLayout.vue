@@ -20,7 +20,7 @@ defineProps<{
                     <slot />
                 </div>
             </div>
-            <p class="mt-6 text-center text-xs text-mute">Painel administrativo · Shadow Sistemas</p>
+            <p class="mt-6 text-center text-xs text-mute">Painel administrativo · Zeus Comandos</p>
         </div>
     </div>
 </template>

@@ -1,4 +1,4 @@
-# Zeus Comandos / Shadow Sistemas
+# Zeus Comandos
 
 Site institucional, catálogo de produtos **somente para orçamento**, blog e painel administrativo.
 

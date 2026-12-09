@@ -12,7 +12,7 @@ const { site, whatsappDisplay, whatsappLink, fullAddress } = useSite();
 
 <template>
     <Head title="Contato">
-        <meta name="description" content="Fale com a Shadow Sistemas: telefone, WhatsApp, e-mail e endereço em São Paulo/SP." />
+        <meta name="description" content="Fale com a Zeus Comandos: telefone, WhatsApp, e-mail e endereço em São Paulo/SP." />
     </Head>
 
     <SiteLayout title="Fale conosco" description="Atendimento para todo o Brasil e América Latina." :breadcrumbs="[{ label: 'Contato' }]">

@@ -24,7 +24,7 @@ class SettingService
     {
         return [
             'company' => [
-                'name' => config('site.company_name', 'Shadow Sistemas'),
+                'name' => config('site.company_name', 'Zeus Comandos'),
                 'brand' => 'Zeus Comandos',
                 'tagline' => 'Comandos, placas e assistência técnica para elevadores.',
                 'document' => null,

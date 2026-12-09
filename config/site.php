@@ -2,7 +2,7 @@
 
 /*
 |--------------------------------------------------------------------------
-| Configurações do site Zeus Comandos / Shadow Sistemas
+| Configurações do site Zeus Comandos
 |--------------------------------------------------------------------------
 |
 | Valores vindos do .env (seção 3.1 de INSTRUCOES-DESENVOLVIMENTO-ZEUS.md).
@@ -21,6 +21,6 @@ return [
     'whatsapp_number' => preg_replace('/\D/', '', (string) env('WHATSAPP_NUMBER', '')),
 
     // Nome jurídico/comercial exibido na TopBar e nos dados estruturados.
-    'company_name' => env('SITE_COMPANY_NAME', 'Shadow Sistemas'),
+    'company_name' => env('SITE_COMPANY_NAME', 'Zeus Comandos'),
 
 ];

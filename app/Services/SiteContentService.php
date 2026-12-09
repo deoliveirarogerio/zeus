@@ -5,7 +5,7 @@ namespace App\Services;
 use Illuminate\Support\Arr;
 
 /**
- * Conteúdo do site migrado de shadowsistemas.com.br (para onde zeuscomandos.com.br redireciona).
+ * Conteúdo do site migrado do site anterior da empresa (zeuscomandos.com.br).
  *
  * Fonte única e provisória dos textos enquanto os módulos do painel não existem:
  * - slides           -> tabela `slides` (Etapa 3)
@@ -96,7 +96,7 @@ class SiteContentService
     public function company(): array
     {
         return [
-            'title' => 'Shadow Sistemas',
+            'title' => 'Zeus Comandos',
             'summary' => [
                 'Desde 1995 no mercado de recondicionamento de placas e módulos eletrônicos para controle de elevadores.',
                 'Nossa equipe é especializada em conserto de placas e suporte técnico e já consertou mais de 17 mil equipamentos, com rapidez e qualidade. Atendemos conservadoras de elevadores, condomínios, administradoras, seguradoras e consultores técnicos em todo o Brasil e na América Latina.',
@@ -104,7 +104,7 @@ class SiteContentService
             'counter' => ['value' => '17 mil+', 'label' => 'EQUIPAMENTOS CONSERTADOS'],
             'image' => self::placeholder(800, 600, 'Foto da empresa', '0B2A3F', 'E6F3FC'),
             'history' => [
-                'Em 2014, a Shadow Sistemas lançou o quadro de comando Zeus VVVF na EXPO ELEVADOR, a maior feira do setor de elevadores e escadas rolantes da América Latina.',
+                'Em 2014, a Zeus Comandos lançou o quadro de comando Zeus VVVF na EXPO ELEVADOR, a maior feira do setor de elevadores e escadas rolantes da América Latina.',
                 'Além do comando, desenvolvemos indicadores de posição, setas e anunciadores de voz, e oferecemos projetos especiais de hardware e software para automação e controle.',
             ],
             'mission' => 'Gerar e agregar valor para clientes, acionistas, colaboradores e para a sociedade, atuando no segmento de conserto de placas e módulos eletrônicos.',
