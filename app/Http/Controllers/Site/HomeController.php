@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
+use App\Models\Slide;
 use App\Services\CatalogService;
 use App\Services\SiteContentService;
 use Inertia\Inertia;
@@ -13,7 +14,7 @@ class HomeController extends Controller
     public function __invoke(SiteContentService $content, CatalogService $catalog): Response
     {
         return Inertia::render('Site/Home', [
-            'slides' => $content->slides(),
+            'slides' => Slide::forHome(),
             'features' => $content->features(),
             'about' => [
                 ...$content->company(),

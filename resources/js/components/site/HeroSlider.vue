@@ -8,14 +8,21 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
  * autoplay a cada 6,5s com pausa no mouse/foco, setas, indicadores, teclado e prefers-reduced-motion.
  */
 export interface Slide {
+    id?: string;
     eyebrow?: string | null;
     title: string;
     subtitle?: string | null;
     button_label?: string | null;
     button_url?: string | null;
     image: string;
+    /** srcset da imagem principal (768/1280/1920 px). */
+    srcset?: string | null;
+    /** srcset da versão para celular (até 767 px). */
     image_mobile?: string | null;
 }
+
+// Links do próprio site navegam pelo Inertia; endereços completos abrem como link comum.
+const isExternal = (url: string) => /^https?:\/\//i.test(url);
 
 const props = defineProps<{ slides: Slide[] }>();
 
@@ -93,7 +100,7 @@ onBeforeUnmount(() => {
         <div class="hero relative h-[460px] w-full overflow-hidden bg-night sm:h-[540px] lg:h-[620px]" :aria-live="autoplaying ? 'off' : 'polite'">
             <div
                 v-for="(slide, index) in slides"
-                :key="index"
+                :key="slide.id ?? index"
                 :class="['slide absolute inset-0', { 'is-active': index === current, 'is-leaving': index === leaving, reduced: reducedMotion }]"
                 role="group"
                 aria-roledescription="slide"
@@ -104,6 +111,7 @@ onBeforeUnmount(() => {
                     <source v-if="slide.image_mobile" media="(max-width: 767px)" :srcset="slide.image_mobile" />
                     <img
                         :src="slide.image"
+                        :srcset="slide.srcset ?? undefined"
                         alt=""
                         width="1920"
                         height="720"
@@ -119,14 +127,15 @@ onBeforeUnmount(() => {
                         <p v-if="slide.eyebrow" class="text-sm font-bold tracking-widest text-sky-300">{{ slide.eyebrow }}</p>
                         <h2 class="mt-3 text-[2.25rem] font-black leading-tight sm:text-5xl">{{ slide.title }}</h2>
                         <p v-if="slide.subtitle" class="mt-4 text-lg font-light text-white/85">{{ slide.subtitle }}</p>
-                        <Link
+                        <component
                             v-if="slide.button_url && slide.button_label"
+                            :is="isExternal(slide.button_url) ? 'a' : Link"
                             :href="slide.button_url"
                             class="btn mt-8"
                             :tabindex="index === current ? 0 : -1"
                         >
                             {{ slide.button_label }}
-                        </Link>
+                        </component>
                     </div>
                 </div>
             </div>
@@ -142,7 +151,7 @@ onBeforeUnmount(() => {
                 </button>
                 <button
                     type="button"
-                    class="absolute right-4 top-1/2 z-10 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-white hover:bg-brand md:grid"
+                    class="absolute right-24 top-1/2 z-10 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-white hover:bg-brand md:grid"
                     aria-label="Próximo slide"
                     @click="userGo(current + 1)"
                 >

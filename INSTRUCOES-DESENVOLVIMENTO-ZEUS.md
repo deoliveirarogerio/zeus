@@ -406,9 +406,9 @@ Decisões tomadas durante a implementação. Atualize esta seção quando algo m
 
 ### Conteúdo migrado do site atual
 - **Fonte:** site anterior da empresa (`zeuscomandos.com.br`); textos, produtos e contatos vieram de lá (empresa desde 1995, 17 mil+ equipamentos consertados, missão/visão/valores, 6 serviços, 8 produtos em 2 categorias, relatório de defeitos para assistência técnica). Os textos foram reorganizados para a web, mantendo as informações; **revisar com o cliente**.
-- **Onde está:** categorias, produtos e downloads já estão no banco (`CatalogSeeder`, Etapa 4). Slides, home, empresa e serviços continuam em `App\Services\SiteContentService` (provisório) até as Etapas 3, 6 e 8.
+- **Onde está:** categorias, produtos e downloads já estão no banco (`CatalogSeeder`, Etapa 4), assim como os slides (`SlideSeeder`, Etapa 3). Home, empresa e serviços continuam em `App\Services\SiteContentService` (provisório) até as Etapas 6 e 8.
 - **Páginas públicas já no ar:** `/`, `/a-empresa`, `/servicos`, `/servicos/{slug}`, `/produtos` (busca `?q=`), `/produtos/{categoria}`, `/produtos/{categoria}/{produto}`, `/downloads`, `/contato` (só dados de contato; o formulário entra na Etapa 8).
-- **HeroSlider** já implementado conforme a seção 6 (dados provisórios); a Etapa 3 adiciona o cadastro de slides no painel.
+- **HeroSlider** implementado conforme a seção 6; os slides são cadastrados no painel desde a Etapa 3.
 - **Imagens:** marcadores de `placehold.co` (hero e banner sem legenda). Trocar pelas fotos do cliente.
 - **Contatos atualizados:** e-mail `placas.elevadores@gmail.com`; Facebook, YouTube e X (Twitter). A rede "X" foi adicionada às configurações.
 - **Pendências de conteúdo (seção 19):** arquivo PDF do relatório de defeitos (Downloads mostra "Em breve"), produtos da categoria Acessórios (vazia no site atual, por isso omitida), CNPJ, razão social, horário, LinkedIn, fotos.
@@ -439,6 +439,17 @@ Decisões tomadas durante a implementação. Atualize esta seção quando algo m
 - **E-mails (na fila):** aviso para a empresa (`QUOTE_NOTIFY_TO`; se vazio, o e-mail das configurações), com "Responder" apontando para o cliente e link para o painel; confirmação com o protocolo para o cliente. Em produção é preciso um worker da fila (`php artisan queue:work`, ver seção 13).
 - **Painel:** situações Novo, Em análise, Proposta enviada, Em negociação, Ganho e Perdido; responsável escolhido entre usuários ativos com acesso a orçamentos; filtros por busca, situação, responsável e período. O painel inicial mostra os pedidos dos últimos 30 dias por situação, os 5 mais recentes, os produtos mais cotados (90 dias), totais de produtos e downloads mais baixados (cada bloco só para quem tem o módulo).
 - **Botão "Solicitar orçamento"** do `CtaBar` e da página de produto agora levam a `/orcamento` (antes `/contato`).
+
+### Etapa 3 (slides no painel)
+- **Feita depois das Etapas 4 e 5**, como combinado com o cliente.
+- **Tabela `slides`:** campos da seção 8 + `eyebrow` (chamada curta acima do título, que a referência já usava) + `updated_by`. `image_path` aceita nulo só para os slides iniciais do `SlideSeeder` (mostram um marcador); pelo painel a imagem é obrigatória.
+- **Imagens:** JPG/PNG/WebP até 5 MB, **mínimo 1200 px de largura (ideal 1920×720)**, convertidas para WebP em 768, 1280 e 1920 px (`srcset`). Imagem opcional para celular (até 767 px de tela) em 480 e 768 px; sem ela, o celular mostra um recorte da principal. As imagens são apagadas junto com o slide.
+- **Link do botão:** caminho do site (`/produtos`, navega pelo Inertia) ou endereço completo `http(s)://` (link comum); outros formatos (`javascript:`, `//…`) são recusados. Texto e link do botão andam juntos.
+- **Período de exibição:** "a partir de" e "até" opcionais (horário de Brasília). O painel mostra a situação: No ar, Agendado, Encerrado ou Inativo.
+- **Ordem:** botões subir/descer (acessíveis por teclado), como as fotos de produto; slide novo entra no fim. Arrastar fica para depois.
+- **Cache:** slides da home em cache por 5 minutos (para respeitar o período) e limpos ao salvar, excluir ou reordenar.
+- **Correção:** a seta "próximo" do HeroSlider ficava escondida sob a barra lateral de contato (fixa à direita a partir de `md`); agora fica em `right-24`.
+- **Ambiente de desenvolvimento:** com o Vite dev ligado (`public/hot`) e o SSR rodando um build antigo, o carrossel aparece com todos os slides sobrepostos (o id do CSS com escopo difere entre o HTML do SSR e o CSS do Vite). Depois de `npm run build`, reinicie o SSR (`php artisan inertia:stop-ssr` e `inertia:start-ssr`). Em produção não acontece, porque os dois saem do mesmo build.
 
 ### Regras de front-end
 - **Tamanhos de fonte em `rem`, base 16px:** texto corrido `text-base` (1rem); rótulos, menus e metadados no mínimo `text-sm` (0,875rem); títulos maiores conforme a referência. Não usar tamanhos fixos em px (`text-[13px]`). Exceção única: rótulos sob ícones da barra lateral de contato (`text-xs`).

@@ -1,9 +1,10 @@
 <?php
 
 use Database\Seeders\CatalogSeeder;
+use Database\Seeders\SlideSeeder;
 use Inertia\Testing\AssertableInertia as Assert;
 
-beforeEach(fn () => $this->seed(CatalogSeeder::class));
+beforeEach(fn () => $this->seed([CatalogSeeder::class, SlideSeeder::class]));
 
 it('renderiza a home com slides, diferenciais, sobre, produtos e banner', function () {
     $this->get('/')->assertOk()->assertInertia(fn (Assert $page) => $page

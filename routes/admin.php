@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\QuoteRequestController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\SlideController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -57,6 +58,11 @@ Route::middleware(['auth', 'verified', 'active'])->name('admin.')->group(functio
         ->only(['index', 'show', 'update', 'destroy'])
         ->parameters(['orcamentos' => 'quote_request'])
         ->names('quote-requests');
+
+    Route::put('slides/ordem', [SlideController::class, 'reorder'])->name('slides.reorder');
+    Route::resource('slides', SlideController::class)
+        ->except('show')
+        ->names('slides');
 
     Route::post('produtos/lote', [ProductController::class, 'bulk'])->name('products.bulk');
     Route::resource('produtos', ProductController::class)

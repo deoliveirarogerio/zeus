@@ -8,9 +8,9 @@ use Illuminate\Support\Arr;
  * Conteúdo do site migrado do site anterior da empresa (zeuscomandos.com.br).
  *
  * Fonte única e provisória dos textos enquanto os módulos do painel não existem:
- * - slides           -> tabela `slides` (Etapa 3)
  * - home, empresa, serviços -> `settings`/`pages` (Etapas 6 e 8)
- * Categorias, produtos e downloads já estão no banco (Etapa 4, ver CatalogSeeder).
+ * Categorias, produtos e downloads já estão no banco (Etapa 4, ver CatalogSeeder);
+ * slides também (Etapa 3, ver SlideSeeder).
  * Quando cada módulo for criado, estes dados viram o seeder da tabela correspondente
  * e as páginas passam a ler do banco, sem mudar os componentes Vue.
  *
@@ -32,41 +32,6 @@ class SiteContentService
     public function yearsOfExperience(): int
     {
         return (int) now()->year - self::FOUNDED_YEAR;
-    }
-
-    /**
-     * Slides do hero (os banners do site atual eram só imagens; os textos abaixo descrevem o destino de cada um).
-     *
-     * @return list<array<string, string>>
-     */
-    public function slides(): array
-    {
-        return [
-            [
-                'eyebrow' => 'ZEUS VVVF',
-                'title' => 'Comando eletrônico avançado para elevadores',
-                'subtitle' => 'Controle de velocidade para novas instalações e modernização de elevadores com motores de corrente alternada.',
-                'button_label' => 'Conheça o Zeus VVVF',
-                'button_url' => '/produtos/quadros-de-comando/zeus-vvvf',
-                'image' => self::placeholder(1920, 720, 'Slide Zeus VVVF', '0B2A3F', '0B2A3F'),
-            ],
-            [
-                'eyebrow' => 'DESDE 1995',
-                'title' => 'Conserto de placas eletrônicas para elevadores',
-                'subtitle' => 'Mais de 17 mil equipamentos consertados, com análise e testes completos em bancada.',
-                'button_label' => 'Conheça nossos serviços',
-                'button_url' => '/servicos',
-                'image' => self::placeholder(1920, 720, 'Slide Conserto de placas', '12394F', '12394F'),
-            ],
-            [
-                'eyebrow' => 'INDICADORES',
-                'title' => 'Indicadores de posição IPDS',
-                'subtitle' => 'Modelos alfanuméricos e em matriz de pontos, com setas de direção e chamadas de pavimento.',
-                'button_label' => 'Ver indicadores',
-                'button_url' => '/produtos/indicadores',
-                'image' => self::placeholder(1920, 720, 'Slide Indicadores', '0A5F93', '0A5F93'),
-            ],
-        ];
     }
 
     /**
