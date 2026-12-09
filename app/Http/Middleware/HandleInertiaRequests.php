@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\AdminModule;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 use Tighten\Ziggy\Ziggy;
@@ -31,7 +32,17 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
-                'user' => fn () => $request->user()?->only(['id', 'name', 'email', 'email_verified_at']),
+                'user' => fn () => $request->user()
+                    ? [
+                        ...$request->user()->only(['id', 'name', 'email']),
+                        'role' => $request->user()->role->value,
+                        'role_label' => $request->user()->role->label(),
+                    ]
+                    : null,
+                // Módulos do painel liberados para o usuário (filtra o menu).
+                'modules' => fn () => $request->user()
+                    ? array_map(fn (AdminModule $m) => $m->value, $request->user()->role->modules())
+                    : [],
             ],
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),

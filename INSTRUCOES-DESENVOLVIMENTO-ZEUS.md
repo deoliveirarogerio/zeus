@@ -380,3 +380,12 @@ Decisões tomadas durante a implementação. Atualize esta seção quando algo m
 - **Contraste (WCAG AA):** texto branco sobre `brand` (#0889DC) tem contraste ≈ 3,7:1, insuficiente para texto normal (mínimo 4,5:1); sobre `brand-dark` (#0670B4) ≈ 5,3:1. No painel a cor primária é `brand-dark`. No site, usar `brand` em fundos com texto grande/negrito (≥ 18,66px negrito) ou ícones, e `brand-dark` em botões e links de texto pequeno. Validar com o cliente se o tom dos botões pode escurecer.
 - **Pacotes herdados do starter kit (fora da lista da seção 3), mantidos para a UI do painel:** `radix-vue`, `class-variance-authority`, `clsx`, `tailwind-merge`, `tailwindcss-animate`. **Pendente de aprovação**; removidos: `@headlessui/vue`, `lucide`, `@tailwindcss/forms`, `laravel/sail`.
 - **Referência visual:** o arquivo `shadow-sistemas-home-v2.html` citado no topo **não está no repositório**. Necessário antes da Etapa 2.
+
+### Etapa 1 (autenticação e painel)
+- **Rotas do painel** em `routes/admin.php`, prefixo `/admin`, **URIs em português** (`/admin/login`, `/admin/esqueci-a-senha`, `/admin/usuarios`, `/admin/minha-conta`) e **nomes de rota em inglês** (`admin.users.index`...). Os módulos seguintes seguem o mesmo padrão (ex.: `/admin/produtos` → `admin.products.*`).
+- **Sem cadastro público.** Usuários são criados por um administrador (já com e-mail verificado). Administrador inicial via `php artisan db:seed` (`ADMIN_EMAIL` / `ADMIN_PASSWORD` no `.env`).
+- **Perfis sem `spatie/laravel-permission`:** coluna `users.role` + enum `App\Enums\UserRole`; o mapa perfil → módulos fica em `UserRole::modules()` e cada módulo (`App\Enums\AdminModule`) vira um Gate `module:<nome>`. As Policies de cada recurso usam `User::canAccessModule()`. O menu do painel mostra só os módulos do perfil cuja rota já existe (`resources/js/components/admin/adminNav.ts`).
+- **Segurança do login:** bloqueio após 5 tentativas por e-mail + IP, limite extra de 10 POSTs/min por IP, usuário desativado não entra e é desconectado na próxima requisição, `last_login_at` registrado. Política de senha: 8+ caracteres em desenvolvimento; em produção 10+ com maiúsculas, minúsculas, números e verificação de vazamento.
+- **2FA:** não implementado nesta etapa (opcional na seção 9); fica para a Etapa 10.
+- **Painel sem SSR** (middleware `DisableInertiaSsr`); o SSR atende só o site público.
+- **Logo:** `resources/images/logo-zeus.png|webp` (recortada da arte enviada pelo cliente, 513×295, fundo transparente). Não coloque arquivos em `public/build`: a pasta é apagada a cada build.

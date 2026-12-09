@@ -1,12 +1,13 @@
-import { Config, RouteParams } from 'ziggy-js';
+import type { route as routeFn } from 'ziggy-js';
 
 declare global {
-    function route(): Config;
-    function route(name: string, params?: RouteParams<typeof name> | undefined, absolute?: boolean): string;
+    // `route()` exposto globalmente pelo @routes (cliente) e pelo ssr.ts (servidor).
+
+    var route: typeof routeFn;
 }
 
-declare module '@vue/runtime-core' {
+declare module 'vue' {
     interface ComponentCustomProperties {
-        route: typeof route;
+        route: typeof routeFn;
     }
 }

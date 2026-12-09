@@ -13,6 +13,8 @@ import animate from 'tailwindcss-animate';
  * @type {import('tailwindcss').Config}
  */
 export default {
+    // Sem tema escuro: 'class' impede que as variantes dark: reajam ao tema do sistema.
+    darkMode: 'class',
     content: [
         './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
         './storage/framework/views/*.php',
