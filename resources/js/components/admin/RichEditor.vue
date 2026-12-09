@@ -1,15 +1,32 @@
 <script setup lang="ts">
+import Image from '@tiptap/extension-image';
 import Placeholder from '@tiptap/extension-placeholder';
 import StarterKit from '@tiptap/starter-kit';
 import { EditorContent, useEditor } from '@tiptap/vue-3';
-import { Bold, Heading2, Heading3, Italic, Link2, List, ListOrdered, Minus, Quote, Redo2, Undo2, Unlink } from 'lucide-vue-next';
-import { onBeforeUnmount, watch, type Component } from 'vue';
+import {
+    Bold,
+    Heading2,
+    Heading3,
+    ImagePlus,
+    Italic,
+    Link2,
+    List,
+    ListOrdered,
+    LoaderCircle,
+    Minus,
+    Quote,
+    Redo2,
+    Undo2,
+    Unlink,
+} from 'lucide-vue-next';
+import { computed, onBeforeUnmount, ref, watch, type Component } from 'vue';
 
 /**
  * Editor rico do painel (seção 10.1). O HTML é sanitizado no servidor (Purifier, perfil "editor").
- * Tabelas e imagens no texto entram com o blog (Etapa 7).
+ * Com `uploadUrl`, mostra o botão de imagem: o arquivo é enviado ao servidor (convertido para WebP)
+ * e inserido no texto com o texto alternativo informado.
  */
-const props = defineProps<{ id?: string; placeholder?: string; invalid?: boolean }>();
+const props = defineProps<{ id?: string; placeholder?: string; invalid?: boolean; uploadUrl?: string }>();
 const model = defineModel<string | null>({ required: true });
 
 const editor = useEditor({
@@ -22,6 +39,7 @@ const editor = useEditor({
             link: { openOnClick: false, autolink: true, defaultProtocol: 'https' },
         }),
         Placeholder.configure({ placeholder: props.placeholder ?? 'Escreva aqui…' }),
+        Image.configure({ inline: false, allowBase64: false }),
     ],
     editorProps: {
         attributes: {
@@ -57,6 +75,46 @@ const setLink = () => {
     editor.value.chain().focus().extendMarkRange('link').setLink({ href: url.trim() }).run();
 };
 
+// Envio de imagem para o texto.
+const fileInput = ref<HTMLInputElement | null>(null);
+const uploading = ref(false);
+const uploadError = ref('');
+
+const xsrfToken = () => decodeURIComponent(document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]+)/)?.[1] ?? '');
+
+const uploadImage = async (event: Event) => {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file || !props.uploadUrl || !editor.value) return;
+
+    const alt = window.prompt('Descreva a imagem para quem não pode vê-la (texto alternativo):', '');
+    if (alt === null) return;
+
+    uploading.value = true;
+    uploadError.value = '';
+    try {
+        const body = new FormData();
+        body.append('image', file);
+        const response = await fetch(props.uploadUrl, {
+            method: 'POST',
+            body,
+            headers: { Accept: 'application/json', 'X-XSRF-TOKEN': xsrfToken(), 'X-Requested-With': 'XMLHttpRequest' },
+            credentials: 'same-origin',
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+            uploadError.value = data?.errors?.image?.[0] ?? data?.message ?? 'Não foi possível enviar a imagem.';
+            return;
+        }
+        editor.value.chain().focus().setImage({ src: data.url, alt: alt.trim() }).run();
+    } catch {
+        uploadError.value = 'Não foi possível enviar a imagem. Verifique a conexão e tente de novo.';
+    } finally {
+        uploading.value = false;
+    }
+};
+
 interface Tool {
     label: string;
     icon: Component;
@@ -64,7 +122,7 @@ interface Tool {
     active?: () => boolean;
 }
 
-const tools: Tool[][] = [
+const baseTools: Tool[][] = [
     [
         {
             label: 'Negrito',
@@ -123,6 +181,16 @@ const tools: Tool[][] = [
         { label: 'Refazer', icon: Redo2, action: () => editor.value?.chain().focus().redo().run() },
     ],
 ];
+
+const tools = computed<Tool[][]>(() => {
+    if (!props.uploadUrl) return baseTools;
+    const imageTool: Tool = {
+        label: uploading.value ? 'Enviando imagem…' : 'Inserir imagem',
+        icon: uploading.value ? LoaderCircle : ImagePlus,
+        action: () => fileInput.value?.click(),
+    };
+    return [...baseTools.slice(0, 3), [...baseTools[3], imageTool], ...baseTools.slice(4)];
+});
 </script>
 
 <template>
@@ -144,6 +212,16 @@ const tools: Tool[][] = [
             </div>
         </div>
         <EditorContent :editor="editor" />
+        <input
+            v-if="uploadUrl"
+            ref="fileInput"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            class="hidden"
+            tabindex="-1"
+            @change="uploadImage"
+        />
+        <p v-if="uploadError" class="border-t px-4 py-2 text-sm text-destructive" role="alert">{{ uploadError }}</p>
     </div>
 </template>
 

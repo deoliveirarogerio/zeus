@@ -7,12 +7,16 @@ use App\Http\Controllers\Admin\Auth\NewPasswordController;
 use App\Http\Controllers\Admin\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DownloadController;
+use App\Http\Controllers\Admin\PostCategoryController;
+use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\ProductCategoryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\QuoteRequestController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SlideController;
+use App\Http\Controllers\Admin\TagController;
+use App\Http\Controllers\Admin\UploadController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -78,6 +82,20 @@ Route::middleware(['auth', 'verified', 'active'])->name('admin.')->group(functio
         ->except('show')
         ->parameters(['categorias-de-produtos' => 'product_category'])
         ->names('product-categories');
+
+    Route::resource('blog/artigos', PostController::class)
+        ->except('show')
+        ->parameters(['artigos' => 'post'])
+        ->names('posts');
+    Route::resource('blog/categorias', PostCategoryController::class)
+        ->except('show')
+        ->parameters(['categorias' => 'blog_category'])
+        ->names('post-categories');
+    Route::get('blog/tags', [TagController::class, 'index'])->name('tags.index');
+    Route::put('blog/tags/{tag}', [TagController::class, 'update'])->name('tags.update');
+    Route::delete('blog/tags/{tag}', [TagController::class, 'destroy'])->name('tags.destroy');
+
+    Route::post('uploads/imagem', [UploadController::class, 'store'])->middleware('throttle:60,1')->name('uploads.store');
 
     Route::resource('downloads', DownloadController::class)
         ->except('show')

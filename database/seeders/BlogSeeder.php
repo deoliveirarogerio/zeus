@@ -53,6 +53,7 @@ class BlogSeeder extends Seeder
             ]);
             $post->author_id = $author?->id;
             $post->cover_path = $images->store($this->asset($data['cover']), 'blog');
+            $images->storeShare($this->asset($data['cover']), $post->cover_path);
             $post->save();
 
             $post->tags()->sync($tags->only($data['tags'])->pluck('id'));

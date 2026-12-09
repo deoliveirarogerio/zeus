@@ -47,13 +47,23 @@ const breadcrumbs = computed(() => [
         <meta property="og:title" :content="title" />
         <meta property="og:description" :content="description" />
         <meta property="og:url" :content="absoluteUrl" />
+        <meta property="og:site_name" :content="page.props.site.company.name" />
+        <meta property="og:locale" content="pt_BR" />
         <meta property="og:image" :content="post.share_image" />
+        <meta property="og:image:secure_url" :content="post.share_image" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" :content="post.image_alt || post.title" />
+        <meta v-if="post.category" property="article:section" :content="post.category.name" />
+        <meta v-for="tag in post.tags" :key="tag.slug" property="article:tag" :content="tag.name" />
         <meta v-if="post.published_at" property="article:published_time" :content="post.published_at" />
         <meta v-if="post.updated_at" property="article:modified_time" :content="post.updated_at" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" :content="title" />
         <meta name="twitter:description" :content="description" />
         <meta name="twitter:image" :content="post.share_image" />
+        <meta name="twitter:image:alt" :content="post.image_alt || post.title" />
         <component :is="'script'" type="application/ld+json" head-key="json-ld">{{ jsonLdText }}</component>
     </Head>
 

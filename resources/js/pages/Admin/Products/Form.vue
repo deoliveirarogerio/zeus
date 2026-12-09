@@ -138,6 +138,7 @@ const submit = () => {
                             id="description"
                             v-model="form.description"
                             :invalid="!!form.errors.description"
+                            :upload-url="route('admin.uploads.store')"
                             placeholder="Funções, opcionais e aplicações do produto…"
                         />
                         <InputError :message="form.errors.description" />

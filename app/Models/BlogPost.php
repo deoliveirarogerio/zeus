@@ -102,6 +102,12 @@ class BlogPost extends Model
         return $this->belongsTo(User::class, 'author_id');
     }
 
+    /** @return BelongsTo<User, $this> */
+    public function updatedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'updated_by');
+    }
+
     /** @return BelongsToMany<BlogTag, $this> */
     public function tags(): BelongsToMany
     {
@@ -157,12 +163,14 @@ class BlogPost extends Model
         return $this->cover_path ? app(ImageService::class)->srcset($this->cover_path) : null;
     }
 
-    /** Imagem de compartilhamento: a OG própria (1200×630) ou a capa. */
+    /** Imagem de compartilhamento (JPEG 1200×630): a própria para redes sociais ou a gerada da capa. */
     public function shareImageUrl(): string
     {
-        return $this->og_image_path
-            ? app(ImageService::class)->url($this->og_image_path, 1200)
-            : $this->coverUrl(1200);
+        $base = $this->og_image_path ?: $this->cover_path;
+
+        return $base
+            ? app(ImageService::class)->shareUrl($base)
+            : SiteContentService::placeholder(ImageService::SHARE_WIDTH, ImageService::SHARE_HEIGHT, $this->title, '0B2A3F', 'E6F3FC');
     }
 
     /**

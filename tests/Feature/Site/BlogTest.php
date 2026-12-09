@@ -95,6 +95,10 @@ it('semeia as categorias e os artigos de demonstração com capa', function () {
 
     $post = BlogPost::query()->first();
     Storage::disk('public')->assertExists("{$post->cover_path}-1200.webp");
+    Storage::disk('public')->assertExists("{$post->cover_path}-share.jpg");
+
+    $this->get($post->url())->assertInertia(fn (Assert $page) => $page
+        ->where('post.share_image', fn (string $url) => str_ends_with($url, "{$post->cover_path}-share.jpg")));
 
     $this->get('/')->assertInertia(fn (Assert $page) => $page->has('posts', 4));
 });

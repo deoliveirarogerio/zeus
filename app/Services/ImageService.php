@@ -20,6 +20,11 @@ class ImageService
 
     public const QUALITY = 82;
 
+    /** Imagem de compartilhamento (Open Graph): JPEG 1200×630, aceito por WhatsApp, Facebook, LinkedIn e X. */
+    public const SHARE_WIDTH = 1200;
+
+    public const SHARE_HEIGHT = 630;
+
     public function disk(): string
     {
         return config('site.media_disk', 'public');
@@ -41,13 +46,36 @@ class ImageService
         return $base;
     }
 
+    /**
+     * Gera `{base}-share.jpg` recortada no centro em 1200×630 (proporção pedida pelas redes sociais).
+     * WebP ainda não é exibido por todos os apps na prévia de links, por isso JPEG.
+     *
+     * @param  UploadedFile|string  $source  arquivo enviado ou caminho local de uma imagem já salva
+     */
+    public function storeShare(UploadedFile|string $source, string $base): void
+    {
+        $encoded = ImageManager::gd()->read($source instanceof UploadedFile ? $source->getRealPath() : $source)
+            ->cover(self::SHARE_WIDTH, self::SHARE_HEIGHT)
+            ->toJpeg(quality: 85, progressive: true);
+
+        Storage::disk($this->disk())->put("{$base}-share.jpg", (string) $encoded);
+    }
+
+    public function shareUrl(string $base): string
+    {
+        return Storage::disk($this->disk())->url("{$base}-share.jpg");
+    }
+
     public function delete(?string $base, array $widths = self::WIDTHS): void
     {
         if (! $base) {
             return;
         }
 
-        Storage::disk($this->disk())->delete(array_map(fn (int $w) => "{$base}-{$w}.webp", $widths));
+        Storage::disk($this->disk())->delete([
+            ...array_map(fn (int $w) => "{$base}-{$w}.webp", $widths),
+            "{$base}-share.jpg",
+        ]);
     }
 
     public function url(string $base, int $width = 800): string
