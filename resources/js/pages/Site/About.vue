@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import CtaBar from '@/components/site/CtaBar.vue';
 import SiteLayout from '@/layouts/SiteLayout.vue';
+import { companyPhoto } from '@/lib/media';
 import { Head } from '@inertiajs/vue3';
 import { Check, Eye, Target } from 'lucide-vue-next';
 
@@ -11,7 +12,6 @@ defineProps<{
         history: string[];
         years: number;
         counter: { value: string; label: string };
-        image: string;
         mission: string;
         vision: string;
         values: { title: string; text: string }[];
@@ -37,7 +37,16 @@ defineProps<{
                         <span class="text-sm leading-tight">Anos de experiência</span>
                     </span>
                 </div>
-                <img :src="company.image" alt="Zeus Comandos" width="800" height="600" class="aspect-[4/3] w-full object-cover" />
+                <img
+                    :src="companyPhoto.src"
+                    :srcset="companyPhoto.srcset"
+                    sizes="(min-width: 1024px) 40rem, 100vw"
+                    :alt="companyPhoto.alt"
+                    :width="companyPhoto.width"
+                    :height="companyPhoto.height"
+                    fetchpriority="high"
+                    class="aspect-[3/2] w-full object-cover"
+                />
             </div>
             <div>
                 <h2 class="title">{{ company.title }}</h2>

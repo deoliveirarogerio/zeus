@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { companyPhoto } from '@/lib/media';
 import { Link } from '@inertiajs/vue3';
 
 defineProps<{
@@ -6,7 +7,6 @@ defineProps<{
     summary: string[];
     years: number;
     counter: { value: string; label: string };
-    image: string;
 }>();
 </script>
 
@@ -19,7 +19,16 @@ defineProps<{
                     <span class="text-sm leading-tight">Anos de experiência</span>
                 </span>
             </div>
-            <img :src="image" alt="Zeus Comandos" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover" />
+            <img
+                :src="companyPhoto.src"
+                :srcset="companyPhoto.srcset"
+                sizes="(min-width: 1024px) 40rem, 100vw"
+                :alt="companyPhoto.alt"
+                :width="companyPhoto.width"
+                :height="companyPhoto.height"
+                loading="lazy"
+                class="aspect-[3/2] w-full object-cover"
+            />
         </div>
         <div>
             <h2 class="text-3xl font-black">{{ title }}</h2>

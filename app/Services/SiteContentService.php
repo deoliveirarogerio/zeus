@@ -67,7 +67,6 @@ class SiteContentService
                 'Nossa equipe é especializada em conserto de placas e suporte técnico e já consertou mais de 17 mil equipamentos, com rapidez e qualidade. Atendemos conservadoras de elevadores, condomínios, administradoras, seguradoras e consultores técnicos em todo o Brasil e na América Latina.',
             ],
             'counter' => ['value' => '17 mil+', 'label' => 'EQUIPAMENTOS CONSERTADOS'],
-            'image' => self::placeholder(800, 600, 'Foto da empresa', '0B2A3F', 'E6F3FC'),
             'history' => [
                 'Em 2014, a Zeus Comandos lançou o quadro de comando Zeus VVVF na EXPO ELEVADOR, a maior feira do setor de elevadores e escadas rolantes da América Latina.',
                 'Além do comando, desenvolvemos indicadores de posição, setas e anunciadores de voz, e oferecemos projetos especiais de hardware e software para automação e controle.',

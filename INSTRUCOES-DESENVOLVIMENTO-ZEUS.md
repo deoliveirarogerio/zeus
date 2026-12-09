@@ -410,6 +410,7 @@ Decisões tomadas durante a implementação. Atualize esta seção quando algo m
 - **Páginas públicas já no ar:** `/`, `/a-empresa`, `/servicos`, `/servicos/{slug}`, `/produtos` (busca `?q=`), `/produtos/{categoria}`, `/produtos/{categoria}/{produto}`, `/downloads`, `/contato` (só dados de contato; o formulário entra na Etapa 8).
 - **HeroSlider** implementado conforme a seção 6; os slides são cadastrados no painel desde a Etapa 3.
 - **Imagens:** marcadores de `placehold.co` (hero e banner sem legenda). Trocar pelas fotos do cliente.
+- **Foto da empresa (enviada pelo cliente):** técnico testando placa na bancada. Convertida para WebP (800, 1200 e 1536 px, de 2,6 MB para 68 a 190 KB) em `resources/images/empresa/` e usada no bloco "A Empresa" da home e na página A Empresa via `resources/js/lib/media.ts` (proporção 3:2). O PNG original não vai para o repositório.
 - **Contatos atualizados:** e-mail `placas.elevadores@gmail.com`; Facebook, YouTube e X (Twitter). A rede "X" foi adicionada às configurações.
 - **Pendências de conteúdo (seção 19):** arquivo PDF do relatório de defeitos (Downloads mostra "Em breve"), produtos da categoria Acessórios (vazia no site atual, por isso omitida), CNPJ, razão social, horário, LinkedIn, fotos.
 - **Mini-loja de orçamento:** implementada na Etapa 5 (ver abaixo).
