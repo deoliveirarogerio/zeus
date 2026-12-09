@@ -8,8 +8,8 @@ import tecnico800 from '../../images/empresa/tecnico-testando-placa-800.webp';
 
 /**
  * Fotos fixas do site (enviadas pelo cliente), em WebP com vários tamanhos.
- * Originais em resources/images; quando as páginas forem editáveis no painel (Etapa 8),
- * estas fotos viram o valor inicial do cadastro.
+ * Originais em resources/images. São as fotos padrão: aparecem enquanto o painel
+ * (Página inicial; páginas na Etapa 8) não tiver uma imagem própria para o lugar.
  */
 export interface SitePhoto {
     src: string;
@@ -17,6 +17,13 @@ export interface SitePhoto {
     alt: string;
     width: number;
     height: number;
+}
+
+/** Imagem enviada pelo painel (WebP em vários tamanhos). */
+export interface ContentImage {
+    src: string;
+    srcset: string;
+    alt: string;
 }
 
 /** Bloco "A Empresa" (home e página A Empresa). */

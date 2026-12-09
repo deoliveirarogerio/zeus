@@ -6,24 +6,23 @@ use App\Http\Controllers\Controller;
 use App\Models\BlogPost;
 use App\Models\Slide;
 use App\Services\CatalogService;
-use App\Services\SiteContentService;
+use App\Services\HomeContentService;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class HomeController extends Controller
 {
-    public function __invoke(SiteContentService $content, CatalogService $catalog): Response
+    public function __invoke(HomeContentService $home, CatalogService $catalog): Response
     {
+        $content = $home->forSite();
+
         return Inertia::render('Site/Home', [
+            'content' => $content,
             'slides' => Slide::forHome(),
-            'features' => $content->features(),
-            'about' => [
-                ...$content->company(),
-                'years' => $content->yearsOfExperience(),
-            ],
-            'products' => $catalog->featured(8),
-            'darkBanner' => $content->darkBanner(),
-            'posts' => BlogPost::query()->published()->with('category')->latestFirst()->limit(4)->get()->map->toCard(),
+            'products' => $content['products']['enabled'] ? $catalog->featured((int) $content['products']['limit']) : [],
+            'posts' => $content['blog']['enabled']
+                ? BlogPost::query()->published()->with('category')->latestFirst()->limit((int) $content['blog']['limit'])->get()->map->toCard()
+                : [],
         ]);
     }
 }

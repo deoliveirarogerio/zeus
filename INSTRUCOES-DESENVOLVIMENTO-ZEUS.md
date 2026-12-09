@@ -478,6 +478,21 @@ Decisões tomadas durante a implementação. Atualize esta seção quando algo m
 - **Tags:** digitadas no artigo (Enter ou vírgula, sugestões das existentes, até 15), sem repetir maiúsculas/acentos diferentes (comparação pelo slug). A aba Tags permite renomear (sem duplicar) e excluir, o que só tira a tag dos artigos.
 - **Categorias:** nome, descrição, ordem, ativa e SEO. Não exclui categoria com artigos, inclusive os da lixeira; para tirar do site, desative.
 
+### Etapa 6 (home completa, editável no painel)
+- **Menu "Página inicial"** (módulo `pages`: administrador e editor), em `/admin/pagina-inicial`. Uma tela com atalhos para cada bloco e botão Salvar fixo no rodapé. Os slides continuam no menu Slides.
+- **Gravação:** tabela `settings`, chave `home` (JSON), lida por `HomeContentService` com cache limpo ao salvar. Fica fora do `SettingService` de propósito: as configurações gerais vão em todas as páginas (props compartilhadas) e a home só interessa à home. Os textos do site anterior viraram os valores padrão (`HomeContentService::defaults()`); `SiteContentService` perdeu `features()` e `darkBanner()`.
+- **Blocos e campos** (cada um com "Mostrar na home"):
+  - Buscadores: título (até 70) e descrição (até 160) da home, também usados no `og:title/description`.
+  - Diferenciais: chamada, título e exatamente 4 cards (ícone de uma lista fixa, título, texto).
+  - A empresa: título, até 3 parágrafos, **ano de fundação** (calcula o selo "N+ anos", também na página A Empresa), número de destaque e legenda, botão e foto (mín. 800 px, ideal 1536×1024) com texto alternativo.
+  - Chamada: frase, texto e link do botão.
+  - Produtos: chamada, título e quantidade (4 ou 8). Os produtos são os marcados como **Destaque** no cadastro, na ordem de lá.
+  - Faixa escura: chamada, título, texto, botão, fundo (mín. 1280 px, decorativo, sem alt) e 2 miniaturas (mín. 320 px, com alt).
+  - Blog: chamada, título e quantidade (4 ou 8).
+- **Fotos:** WebP em vários tamanhos em `home/`. Sem foto própria, cada lugar usa a **foto padrão** (`resources/js/lib/media.ts`), e o painel mostra a etiqueta "Foto padrão"; "Voltar para a foto padrão" apaga a enviada. Foto nova exige texto alternativo (menos o fundo).
+- **Links dos botões:** caminho do site (`/produtos`) ou `https://…`, como nos slides; externos abrem em nova aba (`SmartLink.vue`).
+- **Dev:** com o Vite dev ligado, o console mostra "Hydration attribute mismatch" nas imagens importadas pelo Vite (logo e fotos padrão): o SSR usa o caminho do build e o navegador o do Vite dev. Não acontece em produção.
+
 ### Regras de front-end
 - **Tamanhos de fonte em `rem`, base 16px:** texto corrido `text-base` (1rem); rótulos, menus e metadados no mínimo `text-sm` (0,875rem); títulos maiores conforme a referência. Não usar tamanhos fixos em px (`text-[13px]`). Exceção única: rótulos sob ícones da barra lateral de contato (`text-xs`).
 - **Sem comentários HTML (`<!-- -->`) nos templates Vue:** com SSR eles desalinham a hidratação (um botão recebeu os atributos do vizinho). Use comentários no `<script>`. O `vite.config.ts` também remove comentários na compilação (`compilerOptions.comments: false`).

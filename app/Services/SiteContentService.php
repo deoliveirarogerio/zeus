@@ -8,7 +8,8 @@ use Illuminate\Support\Arr;
  * Conteúdo do site migrado do site anterior da empresa (zeuscomandos.com.br).
  *
  * Fonte única e provisória dos textos enquanto os módulos do painel não existem:
- * - home, empresa, serviços -> `settings`/`pages` (Etapas 6 e 8)
+ * - empresa e serviços -> `pages` (Etapa 8)
+ * A home já é editável no painel (Etapa 6, ver HomeContentService).
  * Categorias, produtos e downloads já estão no banco (Etapa 4, ver CatalogSeeder);
  * slides também (Etapa 3, ver SlideSeeder).
  * Quando cada módulo for criado, estes dados viram o seeder da tabela correspondente
@@ -18,7 +19,7 @@ use Illuminate\Support\Arr;
  */
 class SiteContentService
 {
-    /** Ano de início das atividades (site atual: "desde 1995"). */
+    /** Ano de início das atividades (site atual: "desde 1995"); valor inicial do campo no painel. */
     public const FOUNDED_YEAR = 1995;
 
     /**
@@ -29,28 +30,10 @@ class SiteContentService
         return sprintf('https://placehold.co/%dx%d/%s/%s/webp?text=%s', $width, $height, $bg, $fg, rawurlencode($text));
     }
 
+    /** Anos de experiência, a partir do ano de fundação editável na página inicial do painel. */
     public function yearsOfExperience(): int
     {
-        return (int) now()->year - self::FOUNDED_YEAR;
-    }
-
-    /**
-     * Faixa "Por que nos escolher" (diferenciais da página de serviços do site atual).
-     *
-     * @return array{eyebrow: string, title: string, items: list<array<string, string>>}
-     */
-    public function features(): array
-    {
-        return [
-            'eyebrow' => 'Desde 1995 em eletrônica para elevadores',
-            'title' => 'Por que nos escolher',
-            'items' => [
-                ['icon' => 'users', 'title' => 'Técnicos especializados', 'text' => 'Equipe com muitos anos de experiência em manutenção e recondicionamento de placas e módulos.'],
-                ['icon' => 'shield', 'title' => 'Garantia de qualidade', 'text' => 'Produtos e serviços com garantia contra defeitos e mais de 20 anos de experiência em automação.'],
-                ['icon' => 'headset', 'title' => 'Suporte técnico', 'text' => 'Suporte por rádio ou telefone sobre a operação dos comandos, com quem conhece o equipamento.'],
-                ['icon' => 'truck', 'title' => 'Rápido atendimento', 'text' => 'Valores, prazos e remessas para todo o país informados na hora pelos nossos atendentes.'],
-            ],
-        ];
+        return app(HomeContentService::class)->yearsOfExperience();
     }
 
     /**
@@ -140,21 +123,5 @@ class SiteContentService
     public function service(string $slug): ?array
     {
         return Arr::first($this->services(), fn (array $s) => $s['slug'] === $slug);
-    }
-
-    /**
-     * Banner escuro da home.
-     *
-     * @return array<string, mixed>
-     */
-    public function darkBanner(): array
-    {
-        return [
-            'eyebrow' => 'ZEUS VVVF',
-            'title' => 'Modernização de comandos para elevadores',
-            'text' => 'Lançado na EXPO ELEVADOR 2014, o Zeus VVVF leva controle de velocidade, diagnóstico de falhas e configuração remota a elevadores novos e antigos.',
-            'button_label' => 'Conheça o Zeus VVVF',
-            'button_url' => '/produtos/quadros-de-comando/zeus-vvvf',
-        ];
     }
 }

@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\Auth\NewPasswordController;
 use App\Http\Controllers\Admin\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DownloadController;
+use App\Http\Controllers\Admin\HomeContentController;
 use App\Http\Controllers\Admin\PostCategoryController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\ProductCategoryController;
@@ -100,6 +101,9 @@ Route::middleware(['auth', 'verified', 'active'])->name('admin.')->group(functio
     Route::resource('downloads', DownloadController::class)
         ->except('show')
         ->names('downloads');
+
+    Route::get('pagina-inicial', [HomeContentController::class, 'edit'])->name('home.edit');
+    Route::put('pagina-inicial', [HomeContentController::class, 'update'])->name('home.update');
 
     Route::get('configuracoes', [SettingController::class, 'edit'])->name('settings.edit');
     Route::put('configuracoes', [SettingController::class, 'update'])->name('settings.update');

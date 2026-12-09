@@ -1,16 +1,21 @@
 <script setup lang="ts">
-import { darkBannerPhotos } from '@/lib/media';
-import { Link } from '@inertiajs/vue3';
+import SmartLink from '@/components/site/SmartLink.vue';
+import { darkBannerPhotos, type ContentImage } from '@/lib/media';
+import { computed } from 'vue';
 
-const { background, thumbs } = darkBannerPhotos;
-
-defineProps<{
-    eyebrow?: string;
+const props = defineProps<{
+    eyebrow?: string | null;
     title: string;
-    text: string;
-    button_label?: string;
-    button_url?: string;
+    text?: string | null;
+    button_label?: string | null;
+    button_url?: string | null;
+    background?: ContentImage | null;
+    thumbs?: (ContentImage | null)[];
 }>();
+
+// Cada imagem sem cadastro no painel usa a foto padrão daquela posição.
+const background = computed(() => (props.background ? { ...props.background, width: 1920, height: 860 } : darkBannerPhotos.background));
+const thumbs = computed(() => darkBannerPhotos.thumbs.map((fallback, index) => props.thumbs?.[index] ?? fallback));
 </script>
 
 <template>
@@ -30,12 +35,14 @@ defineProps<{
             <div class="max-w-xl lg:ml-auto lg:mr-24">
                 <p v-if="eyebrow" class="text-sm font-bold tracking-widest text-white/70">{{ eyebrow }}</p>
                 <h2 class="mt-2 text-3xl font-black uppercase leading-tight sm:text-4xl">{{ title }}</h2>
-                <p class="mt-4 text-base leading-7 text-white/80">{{ text }}</p>
+                <p v-if="text" class="mt-4 text-base leading-7 text-white/80">{{ text }}</p>
                 <div class="mt-6 flex gap-3">
                     <img
                         v-for="(thumb, index) in thumbs"
                         :key="thumb.src"
                         :src="thumb.src"
+                        :srcset="thumb.srcset"
+                        :sizes="index === 0 ? '160px' : '96px'"
                         :alt="thumb.alt"
                         loading="lazy"
                         :width="index === 0 ? 160 : 96"
@@ -43,7 +50,7 @@ defineProps<{
                         :class="['h-24 object-cover', index === 0 ? 'w-40' : 'w-24']"
                     />
                 </div>
-                <Link v-if="button_url && button_label" :href="button_url" class="btn mt-8">{{ button_label }}</Link>
+                <SmartLink v-if="button_url && button_label" :href="button_url" class="btn mt-8">{{ button_label }}</SmartLink>
             </div>
         </div>
     </section>

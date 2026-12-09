@@ -10,10 +10,10 @@ it('renderiza a home com slides, diferenciais, sobre, produtos e banner', functi
     $this->get('/')->assertOk()->assertInertia(fn (Assert $page) => $page
         ->component('Site/Home')
         ->has('slides', 3)
-        ->has('features.items', 4)
-        ->where('about.years', now()->year - 1995)
+        ->has('content.features.items', 4)
+        ->where('content.about.years', now()->year - 1995)
         ->has('products', 8)
-        ->has('darkBanner.title')
+        ->has('content.banner.title')
         ->has('navCategories', 2));
 });
 
