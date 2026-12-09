@@ -14,7 +14,7 @@ defineProps<{
     features: { eyebrow: string; title: string; items: { icon: string; title: string; text: string }[] };
     about: { title: string; summary: string[]; years: number; counter: { value: string; label: string } };
     products: ProductCardData[];
-    darkBanner: { eyebrow?: string; title: string; text: string; button_label?: string; button_url?: string; image: string; thumbs?: string[] };
+    darkBanner: { eyebrow?: string; title: string; text: string; button_label?: string; button_url?: string };
 }>();
 </script>
 

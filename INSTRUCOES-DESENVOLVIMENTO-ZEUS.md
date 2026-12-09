@@ -411,6 +411,11 @@ Decisões tomadas durante a implementação. Atualize esta seção quando algo m
 - **HeroSlider** implementado conforme a seção 6; os slides são cadastrados no painel desde a Etapa 3.
 - **Imagens:** marcadores de `placehold.co` (hero e banner sem legenda). Trocar pelas fotos do cliente.
 - **Foto da empresa (enviada pelo cliente):** técnico testando placa na bancada. Convertida para WebP (800, 1200 e 1536 px, de 2,6 MB para 68 a 190 KB) em `resources/images/empresa/` e usada no bloco "A Empresa" da home e na página A Empresa via `resources/js/lib/media.ts` (proporção 3:2). O PNG original não vai para o repositório.
+- **Fotos de demonstração da faixa "Zeus VVVF" (home), aprovadas para mostrar ao cliente:** Unsplash, licença Unsplash (uso comercial livre, sem crédito obrigatório). Trocar pelas fotos reais quando chegarem (`resources/images/demo/` e `darkBannerPhotos` em `resources/js/lib/media.ts`).
+  - Fundo: prédios vistos de baixo, Sean Pollock — https://unsplash.com/photos/low-angle-photo-of-city-high-rise-buildings-during-daytime-PhYq704ffdA (recortada abaixo do logotipo de um banco que aparecia no topo).
+  - Foto 1: painel de comando elétrico, Aleksandr Lyaptsev — https://unsplash.com/photos/electrical-control-panel-with-multiple-modules-and-intricate-wiring-lTAh5dGmN-8
+  - Foto 2: hall de elevadores, Aalo Lens — https://unsplash.com/photos/modern-hotel-lobby-with-elevators-and-wood-accents-1PXsFfTbEcI
+  - A sobreposição escura agora deixa a foto aparecer à esquerda (o texto fica à direita) a partir de `lg`; no celular a foto fica sob uma camada escura uniforme.
 - **Contatos atualizados:** e-mail `placas.elevadores@gmail.com`; Facebook, YouTube e X (Twitter). A rede "X" foi adicionada às configurações.
 - **Pendências de conteúdo (seção 19):** arquivo PDF do relatório de defeitos (Downloads mostra "Em breve"), produtos da categoria Acessórios (vazia no site atual, por isso omitida), CNPJ, razão social, horário, LinkedIn, fotos.
 - **Mini-loja de orçamento:** implementada na Etapa 5 (ver abaixo).

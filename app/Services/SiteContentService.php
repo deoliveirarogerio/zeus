@@ -155,11 +155,6 @@ class SiteContentService
             'text' => 'Lançado na EXPO ELEVADOR 2014, o Zeus VVVF leva controle de velocidade, diagnóstico de falhas e configuração remota a elevadores novos e antigos.',
             'button_label' => 'Conheça o Zeus VVVF',
             'button_url' => '/produtos/quadros-de-comando/zeus-vvvf',
-            'image' => self::placeholder(1920, 800, 'Modernização', '1B1D21', '1B1D21'),
-            'thumbs' => [
-                self::placeholder(320, 192, 'Foto 1', '0B2A3F', 'E6F3FC'),
-                self::placeholder(192, 192, 'Foto 2', '2A2C2F', 'E6F3FC'),
-            ],
         ];
     }
 }

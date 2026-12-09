@@ -23,8 +23,15 @@ it('libera orçamentos para administrador e comercial e nega ao editor', functio
 it('filtra por situação, busca e responsável', function () {
     $admin = User::factory()->create();
     $seller = User::factory()->commercial()->create();
-    QuoteRequest::factory()->create(['name' => 'Ana', 'status' => 'new']);
-    QuoteRequest::factory()->create(['name' => 'Bruno', 'status' => 'won', 'assigned_to' => $seller->id]);
+    // Empresa e e-mail fixos: a busca também olha esses campos, e os valores aleatórios do Faker podiam conter "ana".
+    QuoteRequest::factory()->create(['name' => 'Ana', 'company' => 'Elevadores Alfa', 'email' => 'contato1@exemplo.com', 'status' => 'new']);
+    QuoteRequest::factory()->create([
+        'name' => 'Bruno',
+        'company' => 'Condomínio Beta',
+        'email' => 'contato2@exemplo.com',
+        'status' => 'won',
+        'assigned_to' => $seller->id,
+    ]);
 
     $this->actingAs($admin)->get('/admin/orcamentos?status=won')->assertInertia(fn (Assert $page) => $page
         ->component('Admin/QuoteRequests/Index')
