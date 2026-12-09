@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import AddToQuoteButton from '@/components/site/quote/AddToQuoteButton.vue';
 import { Link } from '@inertiajs/vue3';
 
 export interface ProductCardData {
+    id: number;
+    sku?: string | null;
     slug: string;
     name: string;
     summary?: string;
@@ -29,5 +32,6 @@ defineProps<{ product: ProductCardData }>();
             <Link :href="product.url" class="hover:text-brand-dark">{{ product.name }}</Link>
         </h3>
         <Link :href="product.url" class="mt-2 block text-sm text-brand-dark hover:underline">ver mais</Link>
+        <AddToQuoteButton :product="product" compact class="mt-auto pt-2" />
     </article>
 </template>

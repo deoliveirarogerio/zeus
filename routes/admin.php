@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\DownloadController;
 use App\Http\Controllers\Admin\ProductCategoryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductImageController;
+use App\Http\Controllers\Admin\QuoteRequestController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
@@ -49,6 +50,13 @@ Route::middleware(['auth', 'verified', 'active'])->name('admin.')->group(functio
         ->except('show')
         ->parameters(['usuarios' => 'user'])
         ->names('users');
+
+    Route::get('orcamentos/exportar', [QuoteRequestController::class, 'export'])->name('quote-requests.export');
+    Route::get('orcamentos/anexos/{attachment}', [QuoteRequestController::class, 'attachment'])->name('quote-requests.attachments.show');
+    Route::resource('orcamentos', QuoteRequestController::class)
+        ->only(['index', 'show', 'update', 'destroy'])
+        ->parameters(['orcamentos' => 'quote_request'])
+        ->names('quote-requests');
 
     Route::post('produtos/lote', [ProductController::class, 'bulk'])->name('products.bulk');
     Route::resource('produtos', ProductController::class)

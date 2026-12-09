@@ -5,6 +5,7 @@ use App\Http\Controllers\Site\DownloadController;
 use App\Http\Controllers\Site\HomeController;
 use App\Http\Controllers\Site\PageController;
 use App\Http\Controllers\Site\ProductController;
+use App\Http\Controllers\Site\QuoteController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -22,6 +23,12 @@ Route::get('servicos/{slug}', [PageController::class, 'service'])->name('service
 Route::get('produtos', [ProductController::class, 'index'])->name('products.index');
 Route::get('produtos/{category}', [ProductController::class, 'category'])->name('products.category');
 Route::get('produtos/{category}/{product}', [ProductController::class, 'show'])->name('products.show');
+
+Route::get('orcamento', [QuoteController::class, 'create'])->name('quotes.create');
+Route::post('orcamento', [QuoteController::class, 'store'])->middleware('throttle:quote')->name('quotes.store');
+Route::get('orcamento/enviado/{protocol}', [QuoteController::class, 'sent'])
+    ->where('protocol', 'ORC-\d{4}-\d{6}')
+    ->name('quotes.sent');
 
 Route::get('downloads', [DownloadController::class, 'index'])->name('downloads.index');
 Route::get('downloads/{download}', [DownloadController::class, 'show'])

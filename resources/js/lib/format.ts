@@ -28,3 +28,28 @@ export const formatBytes = (bytes: number | null | undefined): string => {
     if (bytes >= 1048576) return `${(bytes / 1048576).toFixed(1).replace('.', ',')} MB`;
     return `${Math.max(1, Math.round(bytes / 1024))} KB`;
 };
+
+/** Máscara de telefone brasileiro enquanto digita: (11) 2143-8136 ou (11) 99475-5415. */
+export const maskPhone = (value: string): string => {
+    const d = digits(value).slice(0, 11);
+    if (d.length <= 2) return d.length ? `(${d}` : '';
+    if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+    if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+    return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+};
+
+/** Máscara de CPF (até 11 dígitos) ou CNPJ (12 a 14 dígitos). */
+export const maskDocument = (value: string): string => {
+    const d = digits(value).slice(0, 14);
+    if (d.length <= 11) {
+        return d
+            .replace(/^(\d{3})(\d)/, '$1.$2')
+            .replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3')
+            .replace(/\.(\d{3})(\d{1,2})$/, '.$1-$2');
+    }
+    return d
+        .replace(/^(\d{2})(\d)/, '$1.$2')
+        .replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
+        .replace(/\.(\d{3})(\d)/, '.$1/$2')
+        .replace(/(\d{4})(\d{1,2})$/, '$1-$2');
+};

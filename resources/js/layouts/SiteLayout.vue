@@ -5,6 +5,7 @@ import PillNav from '@/components/site/PillNav.vue';
 import SiteFooter from '@/components/site/SiteFooter.vue';
 import SiteHeader from '@/components/site/SiteHeader.vue';
 import TopBar from '@/components/site/TopBar.vue';
+import { useQuoteStore } from '@/stores/quote';
 import { router } from '@inertiajs/vue3';
 import { useEventListener } from '@vueuse/core';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
@@ -25,7 +26,13 @@ const menuOpen = ref(false);
 
 // Fecha o menu móvel ao navegar e com a tecla Esc (só no navegador; nada disso roda no SSR).
 let removeNavigateListener: (() => void) | undefined;
-onMounted(() => (removeNavigateListener = router.on('navigate', () => (menuOpen.value = false))));
+// Lista de orçamento: lida do localStorage só no navegador.
+const quote = useQuoteStore();
+
+onMounted(() => {
+    quote.load();
+    removeNavigateListener = router.on('navigate', () => (menuOpen.value = false));
+});
 onBeforeUnmount(() => removeNavigateListener?.());
 useEventListener('keydown', (event: KeyboardEvent) => {
     if (event.key === 'Escape') menuOpen.value = false;

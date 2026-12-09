@@ -4,7 +4,7 @@ import { Link } from '@inertiajs/vue3';
 withDefaults(defineProps<{ text?: string; label?: string; href?: string }>(), {
     text: 'Procurando o produto certo?',
     label: 'Solicitar orçamento',
-    href: '/contato',
+    href: '/orcamento',
 });
 </script>
 

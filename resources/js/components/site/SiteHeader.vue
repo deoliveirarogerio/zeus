@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import QuoteBadge from '@/components/site/quote/QuoteBadge.vue';
 import SiteLogo from '@/components/site/SiteLogo.vue';
 import SocialIcon from '@/components/site/SocialIcon.vue';
 import { socialLabels, useSite } from '@/composables/useSite';
@@ -63,6 +64,7 @@ const { site, whatsappDisplay, whatsappLink, socials } = useSite();
                 >
                     <SocialIcon :network="social.network" class="size-5" />
                 </a>
+                <QuoteBadge />
                 <button
                     type="button"
                     class="grid size-10 place-items-center text-ink lg:hidden"

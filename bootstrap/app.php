@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\CaptureMarketingSource;
 use App\Http\Middleware\DisableInertiaSsr;
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\HandleInertiaRequests;
@@ -20,6 +21,12 @@ return Application::configure(basePath: dirname(__DIR__))
         then: function () {
             RateLimiter::for('admin-login', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
 
+            // Pedidos de orçamento: 5 por minuto e 20 por dia por IP (seção 12).
+            RateLimiter::for('quote', fn (Request $request) => [
+                Limit::perMinute(5)->by('quote-min:'.$request->ip()),
+                Limit::perDay(20)->by('quote-day:'.$request->ip()),
+            ]);
+
             Route::middleware(['web', DisableInertiaSsr::class])
                 ->prefix('admin')
                 ->group(base_path('routes/admin.php'));
@@ -29,6 +36,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
+            CaptureMarketingSource::class,
         ]);
 
         $middleware->alias([

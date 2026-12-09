@@ -3,12 +3,13 @@ import CtaBar from '@/components/site/CtaBar.vue';
 import type { ProductCardData } from '@/components/site/ProductCard.vue';
 import ProductGallery, { type GalleryImage } from '@/components/site/ProductGallery.vue';
 import ProductGrid from '@/components/site/ProductGrid.vue';
+import AddToQuoteButton from '@/components/site/quote/AddToQuoteButton.vue';
 import { useSite } from '@/composables/useSite';
 import SiteLayout from '@/layouts/SiteLayout.vue';
 import type { SharedData } from '@/types';
 import { Head, Link, usePage } from '@inertiajs/vue3';
-import { Download, FileText, MessageCircle, Plus } from 'lucide-vue-next';
-import { computed } from 'vue';
+import { Download, FileText, MessageCircle, ReceiptText } from 'lucide-vue-next';
+import { computed, ref } from 'vue';
 
 const props = defineProps<{
     product: {
@@ -55,7 +56,7 @@ const breadcrumbs = computed(() => [
     { label: props.product.name },
 ]);
 
-// "Adicionar ao orçamento" (lista de orçamento com Pinia) entra na Etapa 5.
+const quantity = ref(1);
 </script>
 
 <template>
@@ -81,8 +82,23 @@ const breadcrumbs = computed(() => [
                 </p>
                 <p v-if="product.summary" class="mt-3 text-lg leading-8">{{ product.summary }}</p>
 
-                <div class="mt-8 flex flex-wrap gap-3">
-                    <Link href="/contato" class="btn"><Plus class="size-5" aria-hidden="true" />Solicitar orçamento</Link>
+                <div class="mt-8 flex flex-wrap items-end gap-3">
+                    <div>
+                        <label for="quantidade" class="block text-sm font-bold">Quantidade</label>
+                        <input
+                            id="quantidade"
+                            v-model.number="quantity"
+                            type="number"
+                            min="1"
+                            max="9999"
+                            inputmode="numeric"
+                            class="mt-1 h-12 w-24 border border-slate-300 px-3 text-base focus:border-brand"
+                        />
+                    </div>
+                    <AddToQuoteButton
+                        :product="{ id: product.id, name: product.name, sku: product.sku, image: product.image, url: product.url }"
+                        :quantity="quantity || 1"
+                    />
                     <a
                         v-if="whatsappHref"
                         :href="whatsappHref"
@@ -93,6 +109,9 @@ const breadcrumbs = computed(() => [
                         <MessageCircle class="size-5" aria-hidden="true" />Pedir no WhatsApp
                     </a>
                 </div>
+                <Link href="/orcamento" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand-dark hover:underline">
+                    <ReceiptText class="size-4" aria-hidden="true" />Ver lista de orçamento
+                </Link>
 
                 <template v-if="product.specs.length">
                     <h2 class="mt-10 text-xl font-black">Ficha técnica</h2>
