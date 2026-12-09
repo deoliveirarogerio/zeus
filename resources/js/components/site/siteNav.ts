@@ -13,7 +13,7 @@ export const siteNav: SiteNavItem[] = [
     { label: 'A Empresa', href: '/a-empresa' },
     { label: 'Produtos', href: '/produtos', hasCategories: true },
     { label: 'Serviços', href: '/servicos' },
-    { label: 'Conhecimento', href: '/blog' },
+    { label: 'Blog', href: '/blog' },
     { label: 'Downloads', href: '/downloads' },
     { label: 'Contato', href: '/contato' },
 ];

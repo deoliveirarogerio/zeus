@@ -93,7 +93,7 @@ Pasta `resources/js/components/site/`. Cada componente recebe dados por props (v
 |---|---|---|
 | `TopBar` | Faixa azul fina: nome da empresa à esquerda, seletor de idioma (visual; só PT nesta fase) à direita | settings |
 | `SiteHeader` | Logo, 3 blocos de contato (e-mail, telefone, WhatsApp com ícone em quadrado azul), redes sociais | settings |
-| `PillNav` | Menu **em pílula branca sobre a base do topo do hero** (sobreposto, `-translate-y-1/2`), itens: Home, A Empresa, Produtos (com submenu de categorias), Serviços, Conhecimento (blog), Downloads, Contato + ícone de busca. No celular vira menu retrátil | categorias |
+| `PillNav` | Menu **em pílula branca sobre a base do topo do hero** (sobreposto, `-translate-y-1/2`), itens: Home, A Empresa, Produtos (com submenu de categorias), Serviços, Blog (blog), Downloads, Contato + ícone de busca. No celular vira menu retrátil | categorias |
 | `HeroSlider` | Ver seção 6 | slides |
 | `FeatureCards` | Faixa azul com eyebrow + título e 4 cards brancos **sobrepostos** à faixa (translate-y), ícone grande, título e texto curto | settings/pages |
 | `AboutSection` | Imagem à esquerda com **selo azul** "N+ anos" no canto, texto à direita, contador "N+ PRODUTOS", botão | page `a-empresa` |
@@ -239,7 +239,7 @@ Regras de negócio:
 - Listagem: busca por nome/SKU, filtro por categoria, paginação de 12.
 
 ### 10.4 Blog completo
-- **Categorias iniciais (seeder):** **Notícias** e **Curiosidades**; outras podem ser criadas no painel. No menu do site o blog aparece como "Conhecimento".
+- **Categorias iniciais (seeder):** **Notícias** e **Curiosidades**; outras podem ser criadas no painel. No menu do site o item se chama **"Blog"** (decisão do cliente em 09/12/2026; antes era "Conhecimento"). Até a Etapa 7, `/blog` mostra uma página provisória "Em breve" (`Site/Blog/ComingSoon`, `noindex`).
 - **Categorias** (uma por artigo) e **tags** (várias), **imagem de capa** obrigatória (com `alt`) para publicar, **resumo**, conteúdo rico, autor, **tempo de leitura** (calculado), **status** rascunho/agendado/publicado (agendamento via `schedule:run`), imagem OG opcional (1200×630), SEO por artigo (título e descrição), slug editável, contador de leituras (com proteção contra bot simples).
 - Lista `/blog`: cards com capa, data, categoria, título, resumo; filtro por categoria e tag, busca, paginação de 9; barra lateral ou faixa de categorias.
 - Artigo: capa, título, data, categoria, autor, índice automático dos H2 (opcional), conteúdo, **compartilhamento**, artigos relacionados (mesma categoria/tags), CTA para orçamento, **JSON-LD `Article`** e `BreadcrumbList`.

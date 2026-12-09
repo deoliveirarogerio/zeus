@@ -35,4 +35,7 @@ Route::get('downloads/{download}', [DownloadController::class, 'show'])
     ->middleware('throttle:30,1')
     ->whereNumber('download')
     ->name('downloads.show');
+// Provisória até o blog (Etapa 7): evita 404 no menu "Blog".
+Route::inertia('blog', 'Site/Blog/ComingSoon')->name('blog.index');
+
 Route::get('contato', [ContactController::class, 'show'])->name('contact');
